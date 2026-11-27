@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
       --cream: #f6efe4;
@@ -73,6 +74,7 @@
     .stat strong { font-weight: 600; }
     main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
     section { margin-top: 2.2rem; }
+    .map-section { margin-top: 1.35rem; }
     h2 {
       font-family: Fraunces, Georgia, serif;
       font-weight: 500;
@@ -146,6 +148,27 @@
     }
     .succeeding .pill { background: #dceadf; color: #2a5138; }
     .failing .pill { background: #f3ddd6; color: #7a3228; }
+    .badge-buy {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      background: #f3ddd6;
+      color: #7a3228;
+    }
+    article.buy-ready {
+      border-color: rgba(196, 92, 38, 0.28);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .price-line { font-weight: 600; }
     a {
       color: var(--terracotta);
       font-weight: 500;
@@ -196,6 +219,39 @@
     }
     .inquiry button:hover { filter: brightness(1.05); }
     .inquiry .hint { font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 1.55rem;
+      border-bottom: 2px solid rgba(43, 36, 28, 0.1);
+    }
+    .site-tab {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.78rem 1.3rem 0.82rem;
+      border-radius: 0.9rem 0.9rem 0 0;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      margin-bottom: -2px;
+      background: transparent;
+    }
+    .site-tab:hover {
+      text-decoration: none;
+      color: var(--terracotta);
+      background: rgba(255, 250, 243, 0.7);
+    }
+    .site-tab.is-current {
+      color: var(--ink);
+      background: var(--paper);
+      border-color: rgba(43, 36, 28, 0.12);
+      box-shadow: 0 -6px 18px rgba(80, 48, 20, 0.06);
+    }
+    .site-tab.is-current:hover { color: var(--ink); }
     .live {
       display: flex;
       flex-wrap: wrap;
@@ -309,9 +365,191 @@
       color: var(--muted);
       margin: 0 0 1rem;
     }
+    .map-section {
+      background: transparent;
+      padding: 0.2rem 0 0;
+      animation: map-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes map-enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.1rem;
+      margin: 0 0 1.1rem;
+    }
+    .map-toolbar h2 { margin: 0; }
+    .map-toolbar button {
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      background: var(--terracotta);
+      color: #fffaf3;
+      cursor: pointer;
+    }
+    #near-status { margin: 0; color: var(--muted); font-size: 0.92rem; flex: 1 1 12rem; }
+    #clear-province {
+      display: none;
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    #clear-province.is-on { display: inline-flex; }
+    .map-stage {
+      display: grid;
+      justify-items: stretch;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0 0 1.6rem;
+      overflow: hidden;
+    }
+    .map-float {
+      position: relative;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+    .sa-shadow {
+      position: absolute;
+      left: 1.5%;
+      top: 2.5%;
+      width: 97%;
+      height: 97%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: visible;
+      opacity: 0.32;
+      filter: blur(14px);
+    }
+    .sa-shadow path {
+      fill: #4a3426;
+    }
+    .map-clip {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 1.135 / 1;
+      clip-path: url(#sa-clip);
+      -webkit-clip-path: url(#sa-clip);
+      background: #efe3d2;
+      overflow: hidden;
+    }
+    .sa-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+    #firm-map {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      min-height: 0;
+      width: 100%;
+      z-index: 1;
+      cursor: default;
+    }
+    .leaflet-container {
+      font-family: "Source Sans 3", sans-serif;
+      background: #efe3d2;
+      cursor: pointer !important;
+      overflow: hidden;
+    }
+    .province-tile {
+      transition: fill 0.28s ease, fill-opacity 0.28s ease, stroke 0.28s ease;
+    }
+    .map-credit {
+      margin: 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    #near-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0.75rem 0 0;
+      margin: 0;
+    }
+    #near-list li {
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    #near-list li strong { color: var(--terracotta); }
+    .smme-marker {
+      background: none !important;
+      border: 0 !important;
+    }
+    .smme-pin {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      border: 2px solid #fffaf3;
+      box-shadow: 0 2px 8px rgba(43, 36, 28, 0.28);
+      transform-origin: 50% 50%;
+      animation: pin-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    @keyframes pin-in {
+      from { opacity: 0; transform: rotate(-45deg) scale(0.35) translateY(-10px); }
+      to { opacity: 1; transform: rotate(-45deg) scale(1) translateY(0); }
+    }
+    .smme-pin.succeeding { background: var(--sage); }
+    .smme-pin.failing { background: var(--clay); }
+    .smme-pin.buy { background: var(--terracotta); }
+    .leaflet-marker-icon:hover .smme-pin,
+    .smme-marker.is-hovered .smme-pin {
+      transform: rotate(-45deg) scale(1.45);
+      box-shadow: 0 6px 16px rgba(80, 48, 20, 0.28);
+    }
+    .smme-marker.is-near .smme-pin {
+      outline: 3px solid rgba(196, 92, 38, 0.55);
+      outline-offset: 2px;
+    }
+    .you-pin {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2f6fed;
+      border: 3px solid #fffaf3;
+      box-shadow: 0 0 0 6px rgba(47, 111, 237, 0.16);
+      animation: you-pulse 2.6s ease-in-out infinite;
+    }
+    @keyframes you-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(47, 111, 237, 0.18); transform: scale(1); }
+      50% { box-shadow: 0 0 0 11px rgba(47, 111, 237, 0.08); transform: scale(1.08); }
+    }
+    .pin-tip {
+      font-family: "Source Sans 3", sans-serif;
+      font-weight: 600;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 0.55rem !important;
+      box-shadow: var(--shadow) !important;
+    }
+    .leaflet-tooltip-top.pin-tip::before { border-top-color: var(--paper) !important; }
     @media (max-width: 520px) {
       header, main { padding-left: 1rem; padding-right: 1rem; }
       .meta dt { min-width: 3.8rem; }
+      .map-float, .map-stage { width: 100%; }
     }
   </style>
 </head>
@@ -319,18 +557,48 @@
   <header>
     <p class="eyebrow">South Africa · named sample</p>
     <h1>SMME Tracker</h1>
-    <p class="lede" id="lede">A named sample of South African SMMEs — the ones finding traction, and the ones that have closed or gone into liquidation. This is not a national census. Official stock is in the millions (Seda 2024 Q1: about 2.67 million).</p>
+    <p class="lede" id="lede">A named sample of South African SMMEs — the ones finding traction, and the ones that have closed or gone into liquidation. Firms in a formal liquidation process are marked ready to buy through the liquidator. Asking prices are shown only when a source published one — none of these nine estates listed a rand figure, so the card shows “not published” rather than a guess. This is not a national census. Official stock is in the millions (Seda 2024 Q1: about 2.67 million).</p>
     <div class="stats">
       <span class="stat"><strong id="count-all">30</strong> firms</span>
       <span class="stat"><strong id="count-up">18</strong> succeeding</span>
       <span class="stat"><strong id="count-down">12</strong> failing</span>
+      <span class="stat"><strong id="count-buy">9</strong> ready to buy</span>
     </div>
+    <nav class="site-nav" aria-label="Site">
+      <a class="site-tab is-current" href="index.html" aria-current="page">Listings</a>
+      <a class="site-tab" href="missing-websites.html" target="_blank" rel="noopener">Firms without a website</a>
+    </nav>
     <p class="live">
       <button type="button" id="refresh-now">Refresh listings</button>
       <span id="live-status">Listings reload from the data file every 60 seconds.</span>
     </p>
   </header>
   <main>
+    <section class="map-section" aria-label="Map of sampled firms">
+      <div class="map-toolbar">
+        <h2>Where they are</h2>
+        <button type="button" id="locate-me">Show my location</button>
+        <button type="button" id="clear-province">Show all provinces</button>
+        <p id="near-status" aria-live="polite">Click a province to see sampled firms there. Pins sit on the published town or suburb, not a surveyed street address.</p>
+      </div>
+      <div class="map-stage">
+        <div class="map-float">
+          <svg class="sa-shadow" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path fill-rule="evenodd" d="M0.9206,0.5480L0.9087,0.5594L0.8830,0.5996L0.8661,0.6405L0.8317,0.6980L0.7631,0.7814L0.7203,0.8304L0.6745,0.8677L0.6111,0.8997L0.5802,0.9040L0.5724,0.9270L0.5355,0.9148L0.5055,0.9306L0.4397,0.9146L0.4030,0.9247L0.3779,0.9204L0.3153,0.9532L0.2635,0.9664L0.2260,0.9980L0.1984,1.0000L0.1728,0.9702L0.1523,0.9686L0.1262,0.9315L0.1233,0.9430L0.1152,0.9207L0.1156,0.8722L0.0959,0.8172L0.1154,0.8024L0.1138,0.7400L0.0741,0.6647L0.0436,0.5971L0.0436,0.5969L0.0000,0.4944L0.0291,0.4557L0.0530,0.4771L0.0632,0.5106L0.0905,0.5164L0.1286,0.5312L0.1612,0.5255L0.2153,0.4854L0.2154,0.2009L0.2318,0.2123L0.2677,0.2847L0.2621,0.3314L0.2757,0.3585L0.3191,0.3506L0.3495,0.3163L0.3782,0.2932L0.3930,0.2566L0.4226,0.2389L0.4482,0.2482L0.4772,0.2695L0.5265,0.2733L0.5653,0.2555L0.5715,0.2318L0.5821,0.1954L0.6151,0.1894L0.6334,0.1610L0.6536,0.1108L0.7080,0.0549L0.7939,0.0000L0.8186,0.0008L0.8479,0.0134L0.8684,0.0045L0.9006,0.0119L0.9297,0.1172L0.9454,0.1707L0.9346,0.2553L0.9398,0.2828L0.9092,0.2688L0.8917,0.2742L0.8859,0.2965L0.8694,0.3253L0.8699,0.3519L0.9061,0.3938L0.9416,0.3855L0.9540,0.3512L1.0000,0.3518L0.9848,0.4081L0.9777,0.4728L0.9620,0.5082L0.9206,0.5480ZM0.7663,0.5242L0.7399,0.5000L0.7115,0.5160L0.6786,0.5468L0.6463,0.5969L0.6918,0.6582L0.7135,0.6503L0.7247,0.6248L0.7585,0.6123L0.7688,0.5864L0.7874,0.5480L0.7663,0.5242Z"/>
+          </svg>
+          <div class="map-clip">
+            <div id="firm-map" role="application" aria-label="Map of South Africa"></div>
+          </div>
+        </div>
+        <p class="map-credit">Nine provinces · click a region to filter pins</p>
+      </div>
+      <ol id="near-list" hidden></ol>
+    </section>
+    <svg class="sa-defs" aria-hidden="true" focusable="false">
+      <clipPath id="sa-clip" clipPathUnits="objectBoundingBox">
+        <path clip-rule="evenodd" d="M0.9206,0.5480L0.9087,0.5594L0.8830,0.5996L0.8661,0.6405L0.8317,0.6980L0.7631,0.7814L0.7203,0.8304L0.6745,0.8677L0.6111,0.8997L0.5802,0.9040L0.5724,0.9270L0.5355,0.9148L0.5055,0.9306L0.4397,0.9146L0.4030,0.9247L0.3779,0.9204L0.3153,0.9532L0.2635,0.9664L0.2260,0.9980L0.1984,1.0000L0.1728,0.9702L0.1523,0.9686L0.1262,0.9315L0.1233,0.9430L0.1152,0.9207L0.1156,0.8722L0.0959,0.8172L0.1154,0.8024L0.1138,0.7400L0.0741,0.6647L0.0436,0.5971L0.0436,0.5969L0.0000,0.4944L0.0291,0.4557L0.0530,0.4771L0.0632,0.5106L0.0905,0.5164L0.1286,0.5312L0.1612,0.5255L0.2153,0.4854L0.2154,0.2009L0.2318,0.2123L0.2677,0.2847L0.2621,0.3314L0.2757,0.3585L0.3191,0.3506L0.3495,0.3163L0.3782,0.2932L0.3930,0.2566L0.4226,0.2389L0.4482,0.2482L0.4772,0.2695L0.5265,0.2733L0.5653,0.2555L0.5715,0.2318L0.5821,0.1954L0.6151,0.1894L0.6334,0.1610L0.6536,0.1108L0.7080,0.0549L0.7939,0.0000L0.8186,0.0008L0.8479,0.0134L0.8684,0.0045L0.9006,0.0119L0.9297,0.1172L0.9454,0.1707L0.9346,0.2553L0.9398,0.2828L0.9092,0.2688L0.8917,0.2742L0.8859,0.2965L0.8694,0.3253L0.8699,0.3519L0.9061,0.3938L0.9416,0.3855L0.9540,0.3512L1.0000,0.3518L0.9848,0.4081L0.9777,0.4728L0.9620,0.5082L0.9206,0.5480ZM0.7663,0.5242L0.7399,0.5000L0.7115,0.5160L0.6786,0.5468L0.6463,0.5969L0.6918,0.6582L0.7135,0.6503L0.7247,0.6248L0.7585,0.6123L0.7688,0.5864L0.7874,0.5480L0.7663,0.5242Z"/>
+      </clipPath>
+    </svg>
     <section>
       <h2 id="succeeding-heading"><span class="dot up" aria-hidden="true"></span> Succeeding (18)</h2>
       <div class="grid" id="succeeding-grid">
@@ -501,6 +769,7 @@
 
     <section>
       <h2 id="failing-heading"><span class="dot down" aria-hidden="true"></span> Failing (12)</h2>
+      <p class="lede" style="margin: -0.4rem 0 1rem;">Clay “Ready to buy” badges mark estates in liquidation. Price is “not published” unless a source quoted a rand figure.</p>
       <div class="grid" id="failing-grid">
         <article class="failing">
           <h3>AT 365 Restaurant <small>AT 365 Restaurant CC</small></h3>
@@ -738,12 +1007,22 @@
     </div>
     <div class="panel-body" id="detail-body"></div>
   </aside>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     (function () {
       var DATA_URL = "data/enterprises/all.json";
       var INTERVAL_MS = 60000;
       var lastFingerprint = "";
       var firmsById = {};
+      var map = null;
+      var pinLayer = null;
+      var provinceLayer = null;
+      var userMarker = null;
+      var userLatLng = null;
+      var pinById = {};
+      var selectedProvince = null;
+      var allFirms = [];
+      var saBounds = null;
 
       function esc(value) {
         return String(value == null ? "" : value)
@@ -772,13 +1051,19 @@
           ? "<a href=\"" + esc(firm.source_url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(firm.source_name || "Source") + "</a>"
           : esc(firm.source_name || "—");
         var kind = firm.outcome === "failing" ? "failing" : "succeeding";
+        var buyClass = firm.buy_ready ? " buy-ready" : "";
+        var badge = firm.buy_ready ? "<span class=\"badge-buy\">Ready to buy</span>" : "";
+        var priceRow = firm.buy_ready
+          ? "<div><dt>Price</dt><dd class=\"price-line\">" + esc(firm.price || "Not published") + "</dd></div>"
+          : "";
         return (
-          "<article class=\"" + kind + "\" data-id=\"" + esc(firm.id) + "\" tabindex=\"0\" role=\"button\" aria-label=\"Open details for " + esc(title) + "\">" +
-            "<h3>" + esc(title) + legal + "</h3>" +
+          "<article class=\"" + kind + buyClass + "\" data-id=\"" + esc(firm.id) + "\" tabindex=\"0\" role=\"button\" aria-label=\"Open details for " + esc(title) + "\">" +
+            "<div class=\"card-head\"><h3>" + esc(title) + legal + "</h3>" + badge + "</div>" +
             "<dl class=\"meta\">" +
               "<div><dt>Sector</dt><dd>" + esc(firm.sector || "—") + "</dd></div>" +
               "<div><dt>Province</dt><dd>" + esc(firm.province || "—") + "</dd></div>" +
               "<div><dt>Size</dt><dd><span class=\"pill\">" + esc(firm.size || "—") + "</span></dd></div>" +
+              priceRow +
               "<div><dt>Source</dt><dd>" + href + "</dd></div>" +
             "</dl>" +
           "</article>"
@@ -802,6 +1087,12 @@
         if (firm.description) body += "<p class=\"blurb\">" + esc(firm.description) + "</p>";
         body += "<dl class=\"meta\">" +
           row("Outcome", "<span class=\"pill\">" + esc(firm.outcome || "—") + "</span>") +
+          row("Buy status", firm.buy_ready
+            ? "<span class=\"badge-buy\">Ready to buy</span> · " + esc(firm.buy_status || "Liquidator")
+            : esc(firm.buy_status || "Not for sale")) +
+          row("Price", "<span class=\"price-line\">" + esc(firm.price || "Not listed") + "</span>") +
+          (firm.price_note ? row("Price note", esc(firm.price_note)) : "") +
+          (firm.buy_channel ? row("Buy channel", esc(firm.buy_channel)) : "") +
           row("Sector", esc(firm.sector || "—")) +
           row("Province", esc(firm.province || "—")) +
           row("Size", "<span class=\"pill\">" + esc(firm.size || "—") + "</span>") +
@@ -813,6 +1104,7 @@
           row("Founders", esc(firm.founders || "Not published")) +
           row("Ownership / shares", esc(firm.ownership || firm.shares || "Unknown — shareholding not published in the source")) +
           row("Location", esc(firm.location_detail || firm.province || "—")) +
+          (firm.geo_label ? row("Map pin", esc(firm.geo_label) + " (" + esc(firm.geo_precision || "place") + ")") : "") +
           (firm.cipc ? row("CIPC / ref", esc(firm.cipc)) : "") +
           row("Source", src + (firm.source_date ? " · " + esc(firm.source_date) : "")) +
           "</dl>";
@@ -853,6 +1145,7 @@
       function render(firms) {
         var succeeding = sortFirms(firms.filter(function (f) { return f.outcome !== "failing"; }));
         var failing = sortFirms(firms.filter(function (f) { return f.outcome === "failing"; }));
+        var buyReady = sortFirms(firms.filter(function (f) { return f.buy_ready; }));
         document.getElementById("succeeding-grid").innerHTML = succeeding.map(cardHtml).join("");
         document.getElementById("failing-grid").innerHTML = failing.map(cardHtml).join("");
         document.getElementById("succeeding-heading").innerHTML =
@@ -862,14 +1155,253 @@
         document.getElementById("count-all").textContent = String(firms.length);
         document.getElementById("count-up").textContent = String(succeeding.length);
         document.getElementById("count-down").textContent = String(failing.length);
+        document.getElementById("count-buy").textContent = String(buyReady.length);
         var select = document.getElementById("business-select");
         var chosen = select.value;
         select.innerHTML = "<option value=\"\">Choose a firm…</option>" +
+          optionsHtml(buyReady, "Ready to buy") +
           optionsHtml(succeeding, "Succeeding") +
           optionsHtml(failing, "Failing");
         if (chosen) select.value = chosen;
         document.getElementById("live-status").textContent =
           "Updated " + stamp() + " · checks every 60 seconds.";
+        allFirms = firms;
+        drawMap(visibleFirms());
+        if (userLatLng) markNearest(visibleFirms(), userLatLng);
+      }
+
+      function kmBetween(aLat, aLng, bLat, bLng) {
+        var toRad = Math.PI / 180;
+        var dLat = (bLat - aLat) * toRad;
+        var dLng = (bLng - aLng) * toRad;
+        var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(aLat * toRad) * Math.cos(bLat * toRad) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 12742 * Math.asin(Math.min(1, Math.sqrt(s)));
+      }
+
+      function pinKind(firm) {
+        if (firm.buy_ready) return "buy";
+        return firm.outcome === "failing" ? "failing" : "succeeding";
+      }
+
+      function firmInProvince(firm, name) {
+        if (!name) return true;
+        var raw = String(firm.province || "");
+        return raw.split(",").some(function (part) {
+          return part.trim() === name;
+        });
+      }
+
+      function visibleFirms() {
+        return allFirms.filter(function (firm) {
+          return firmInProvince(firm, selectedProvince);
+        });
+      }
+
+      function provinceStyle(name) {
+        var active = selectedProvince === name;
+        var dim = selectedProvince && !active;
+        return {
+          className: "province-tile",
+          color: active ? "#c45c26" : "rgba(43, 36, 28, 0.22)",
+          weight: active ? 2 : 1,
+          fillColor: active ? "#c45c26" : "#fffaf3",
+          fillOpacity: dim ? 0.35 : active ? 0.42 : 0.88
+        };
+      }
+
+      function restyleProvinces() {
+        if (!provinceLayer) return;
+        provinceLayer.eachLayer(function (layer) {
+          var name = layer.feature && layer.feature.properties && layer.feature.properties.name;
+          layer.setStyle(provinceStyle(name));
+        });
+      }
+
+      function setProvinceFilter(name) {
+        selectedProvince = name || null;
+        var clearBtn = document.getElementById("clear-province");
+        var status = document.getElementById("near-status");
+        var shown = visibleFirms();
+        if (selectedProvince) {
+          if (clearBtn) clearBtn.classList.add("is-on");
+          if (status) {
+            status.textContent = selectedProvince + " · " + shown.length + " sampled firm" +
+              (shown.length === 1 ? "" : "s") + ". Click the province again to show every region.";
+          }
+        } else {
+          if (clearBtn) clearBtn.classList.remove("is-on");
+          if (status) {
+            status.textContent = "Click a province to see sampled firms there. Pins sit on the published town or suburb, not a surveyed street address.";
+          }
+        }
+        restyleProvinces();
+        drawMap(shown);
+        if (userLatLng) markNearest(shown, userLatLng);
+      }
+
+      function ensureMap() {
+        if (map || typeof L === "undefined") return map;
+        map = L.map("firm-map", {
+          dragging: false,
+          tap: false,
+          boxZoom: false,
+          keyboard: false,
+          doubleClickZoom: false,
+          scrollWheelZoom: false,
+          touchZoom: false,
+          zoomControl: false,
+          attributionControl: false,
+          zoomSnap: 0
+        });
+        saBounds = L.latLngBounds([-34.819166, 16.344977], [-22.091313, 32.83012]);
+        map.fitBounds(saBounds, { padding: [0, 0], animate: false });
+        map.setMinZoom(map.getZoom());
+        map.setMaxZoom(map.getZoom());
+        window.addEventListener("resize", function () {
+          if (!map || !saBounds) return;
+          map.invalidateSize();
+          map.fitBounds(saBounds, { padding: [0, 0], animate: false });
+          var z = map.getZoom();
+          map.setMinZoom(z);
+          map.setMaxZoom(z);
+        });
+        map.createPane("provinces");
+        map.getPane("provinces").style.zIndex = 350;
+        pinLayer = L.layerGroup().addTo(map);
+        fetch("data/provinces.json", { cache: "no-store" })
+          .then(function (res) { return res.json(); })
+          .then(function (geo) {
+            provinceLayer = L.geoJSON(geo, {
+              pane: "provinces",
+              style: function (feature) {
+                return provinceStyle(feature.properties.name);
+              },
+              onEachFeature: function (feature, layer) {
+                var name = feature.properties.name;
+                layer.bindTooltip(name, { sticky: true, className: "pin-tip", opacity: 1 });
+                layer.on("click", function (event) {
+                  L.DomEvent.stop(event);
+                  setProvinceFilter(selectedProvince === name ? null : name);
+                });
+              }
+            }).addTo(map);
+          });
+        setTimeout(function () { map.invalidateSize(); }, 200);
+        return map;
+      }
+
+      function drawMap(firms) {
+        if (!ensureMap()) return;
+        pinLayer.clearLayers();
+        pinById = {};
+        firms.forEach(function (firm, index) {
+          if (firm.lat == null || firm.lng == null) return;
+          var kind = pinKind(firm);
+          var icon = L.divIcon({
+            className: "smme-marker",
+            html: "<span class=\"smme-pin " + kind + "\" style=\"animation-delay:" + (index * 28) + "ms\"></span>",
+            iconSize: [22, 22],
+            iconAnchor: [11, 20],
+            tooltipAnchor: [0, -14]
+          });
+          var marker = L.marker([firm.lat, firm.lng], { icon: icon, riseOnHover: true, bubblingMouseEvents: false });
+          marker.bindTooltip(displayName(firm), {
+            direction: "top",
+            className: "pin-tip",
+            opacity: 1
+          });
+          marker.on("mouseover", function () {
+            var el = marker.getElement();
+            if (el) el.classList.add("is-hovered");
+          });
+          marker.on("mouseout", function () {
+            var el = marker.getElement();
+            if (el) el.classList.remove("is-hovered");
+          });
+          marker.on("click", function (event) {
+            L.DomEvent.stopPropagation(event);
+            openDetail(firm.id);
+          });
+          marker.addTo(pinLayer);
+          pinById[firm.id] = marker;
+        });
+        if (pinLayer) pinLayer.bringToFront();
+      }
+
+      function markNearest(firms, here) {
+        var ranked = firms.filter(function (f) {
+          return f.lat != null && f.lng != null;
+        }).map(function (f) {
+          return { firm: f, km: kmBetween(here.lat, here.lng, f.lat, f.lng) };
+        }).sort(function (a, b) { return a.km - b.km; });
+        Object.keys(pinById).forEach(function (id) {
+          var el = pinById[id].getElement();
+          if (el) el.classList.remove("is-near");
+        });
+        var top = ranked.slice(0, 3);
+        top.forEach(function (row) {
+          var marker = pinById[row.firm.id];
+          if (!marker) return;
+          var el = marker.getElement();
+          if (el) el.classList.add("is-near");
+        });
+        var status = document.getElementById("near-status");
+        var list = document.getElementById("near-list");
+        if (selectedProvince) {
+          list.hidden = true;
+          return;
+        }
+        if (!top.length) {
+          status.textContent = "Location on, but no pins to compare.";
+          list.hidden = true;
+          return;
+        }
+        status.textContent = "Closest to you (straight-line km from your GPS point):";
+        list.hidden = false;
+        list.innerHTML = top.map(function (row, i) {
+          return "<li data-id=\"" + esc(row.firm.id) + "\"><strong>" + (i + 1) + ".</strong> " +
+            esc(displayName(row.firm)) + " · " + row.km.toFixed(0) + " km · " +
+            esc(row.firm.geo_label || row.firm.province || "") + "</li>";
+        }).join("");
+      }
+
+      function showUserLocation(lat, lng) {
+        userLatLng = { lat: lat, lng: lng };
+        ensureMap();
+        if (userMarker) map.removeLayer(userMarker);
+        var icon = L.divIcon({
+          className: "smme-marker",
+          html: "<span class=\"you-pin\" title=\"You are here\"></span>",
+          iconSize: [22, 22],
+          iconAnchor: [11, 11]
+        });
+        userMarker = L.marker([lat, lng], { icon: icon, zIndexOffset: 800, keyboard: false })
+          .bindTooltip("You are here", { permanent: true, direction: "right", className: "pin-tip" })
+          .addTo(map);
+        var firms = Object.keys(firmsById).map(function (id) { return firmsById[id]; });
+        markNearest(firms, userLatLng);
+      }
+
+      function requestLocation() {
+        var status = document.getElementById("near-status");
+        if (!navigator.geolocation) {
+          status.textContent = "This browser has no geolocation API.";
+          return;
+        }
+        status.textContent = "Asking for your location…";
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            showUserLocation(pos.coords.latitude, pos.coords.longitude);
+          },
+          function (err) {
+            status.textContent = err && err.code === 1
+              ? "Location permission was declined. Pins still show published places."
+              : "Could not read GPS. Pins still show published places.";
+          },
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 }
+        );
       }
 
       function load(manual) {
@@ -891,6 +1423,7 @@
             firmsById = {};
             firms.forEach(function (firm) { firmsById[firm.id] = firm; });
             render(firms);
+            if (!userLatLng) requestLocation();
           })
           .catch(function () {
             status.textContent = "Could not reach the data file. Serve this folder over http (not a file:// page). Last try " + stamp() + ".";
@@ -898,6 +1431,18 @@
       }
 
       document.getElementById("refresh-now").addEventListener("click", function () { load(true); });
+      document.getElementById("locate-me").addEventListener("click", requestLocation);
+      document.getElementById("clear-province").addEventListener("click", function () {
+        setProvinceFilter(null);
+      });
+      document.getElementById("near-list").addEventListener("click", function (event) {
+        var item = event.target.closest("li[data-id]");
+        if (!item) return;
+        var id = item.getAttribute("data-id");
+        var marker = pinById[id];
+        if (marker) marker.openTooltip();
+        openDetail(id);
+      });
       document.getElementById("succeeding-grid").addEventListener("click", onCardActivate);
       document.getElementById("failing-grid").addEventListener("click", onCardActivate);
       document.getElementById("succeeding-grid").addEventListener("keydown", onCardKey);
@@ -923,6 +1468,7 @@
       setInterval(function () { load(false); }, INTERVAL_MS);
     })();
   </script>
+  <script src="assets/desk.js" defer></script>
 </body>
 </html>
 

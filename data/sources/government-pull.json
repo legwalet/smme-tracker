@@ -15,7 +15,7 @@
         "257 MSMEs/co-ops exposed to global markets (target 200).",
         "DSBD is building a database of SEDFA-supported businesses (not published).",
         "Ministerial notes (2026): aim to support 1 million MSMEs/co-ops this administration; Q1 2026/27 R136m to 1,886 women-owned enterprises; 7,897 women-owned businesses got enterprise-development support.",
-        "MSME Funding Policy still cites FinScope 2020 (~3.2 million MSMEs, 40% GDP, 87% employment) \u2014 advocacy figures, not Stats SA national accounts."
+        "MSME Funding Policy still cites FinScope 2020 (~3.2 million MSMEs, 40% GDP, 87% employment) — advocacy figures, not Stats SA national accounts."
       ]
     },
     {
@@ -29,7 +29,7 @@
       "what_returned": [
         "Latest listed SMME Quarterly is 2024 Q1 (not a named register).",
         "SMME Quarterly 2024 Q1 (cited in National Minimum Wage Commission, Dec 2024): 2,670,569 SMMEs; 789,833 formal; 1,804,434 informal; 11,352,824 jobs.",
-        "Named success stories (2023): Zolu Trading CC, Guduza Engineering, The Principal Boutique Hotel \u2014 added to this sample.",
+        "Named success stories (2023): Zolu Trading CC, Guduza Engineering, The Principal Boutique Hotel — added to this sample.",
         "Seda has merged into SEDFA; site is unstable."
       ]
     },
@@ -52,9 +52,9 @@
     "sample_size_before_seda_additions": 27,
     "overlap_named_firms": "None of the original 27 appear in DSBD, Seda or Stats SA statistical releases. Three Seda success-story firms were added (Zolu, Guduza, Principal Boutique Hotel).",
     "contradictions": [
-      "Official stock of SMMEs is in the millions (Seda ~2.67 million in 2024 Q1; FinScope/DSBD policy ~3.2\u20133.9 million; SESE ~1.9 million informal owners in 2023). This tracker is a named sample of 30, not a census.",
+      "Official stock of SMMEs is in the millions (Seda ~2.67 million in 2024 Q1; FinScope/DSBD policy ~3.2–3.9 million; SESE ~1.9 million informal owners in 2023). This tracker is a named sample of 30, not a census.",
       "GDP/jobs claims in DSBD funding policy (40% GDP, 87% jobs) are much higher than TIPS/Stats SA value-added work used earlier (~19% GDP formal small + ~5% informal).",
-      "Seda job count (~11.4 million in SMMEs, 2024 Q1) is not the same as Stats SA informal-sector employment (3.54 million people in Q1 2026) \u2014 different definitions.",
+      "Seda job count (~11.4 million in SMMEs, 2024 Q1) is not the same as Stats SA informal-sector employment (3.54 million people in Q1 2026) — different definitions.",
       "Government sources do not classify named firms as succeeding vs failing; they publish programme counts and labour aggregates."
     ],
     "additional_firms_added": [
@@ -62,5 +62,53 @@
       "guduza-engineering",
       "principal-boutique-hotel"
     ]
-  }
+  },
+  "last_agent_check": "2026-11-27T13:06:10Z",
+  "last_agent_hits": [
+    {
+      "agency": "Department of Small Business Development (DSBD)",
+      "url": "https://www.dsbd.gov.za/",
+      "status": 200
+    },
+    {
+      "agency": "Department of Small Business Development (DSBD)",
+      "url": "https://www.dsbd.gov.za/reports",
+      "status": 404
+    },
+    {
+      "agency": "Department of Small Business Development (DSBD)",
+      "url": "https://static.pmg.org.za/DSBD_2025-26_Annual_Report.pdf",
+      "status": 200
+    },
+    {
+      "agency": "Small Enterprise Development Agency (Seda)",
+      "url": "https://www.seda.org.za/",
+      "status": null
+    },
+    {
+      "agency": "Small Enterprise Development Agency (Seda)",
+      "url": "https://www.seda.org.za/Publications/Pages/Research-Publications.aspx",
+      "status": null
+    },
+    {
+      "agency": "Small Enterprise Development Agency (Seda)",
+      "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx",
+      "status": null
+    },
+    {
+      "agency": "Statistics South Africa (Stats SA)",
+      "url": "https://www.statssa.gov.za/",
+      "status": 200
+    },
+    {
+      "agency": "Statistics South Africa (Stats SA)",
+      "url": "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q1%202026.pdf",
+      "status": 200
+    },
+    {
+      "agency": "Statistics South Africa (Stats SA)",
+      "url": "https://www.statssa.gov.za/publications/P0276/P02762023.pdf",
+      "status": 200
+    }
+  ]
 }

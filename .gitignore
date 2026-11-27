@@ -5,3 +5,5 @@ dist/
 .env.*
 !.env.example
 .netlify/
+logs/*.log
+logs/*.pid

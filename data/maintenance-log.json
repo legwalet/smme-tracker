@@ -1,0 +1,72 @@
+{
+  "runs": [
+    {
+      "ran_at": "2026-11-27T13:06:10Z",
+      "firm_count": 30,
+      "towns_searched": 8,
+      "added": [],
+      "maps_total": 18,
+      "sources_ok": 35,
+      "sources_stale_count": 4,
+      "sources_stale": [
+        {
+          "id": "bdo-circle-seven",
+          "url": "https://restructuring.bdo.co.za/sites/default/files/matters/5115/Second%20Meeting%20Report%20and%20Resolutions.pdf",
+          "status": 404
+        },
+        {
+          "id": "seda-zolu",
+          "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx",
+          "status": null
+        },
+        {
+          "id": "seda-guduza",
+          "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Guduza-Engeneering.aspx",
+          "status": null
+        },
+        {
+          "id": "seda-principal",
+          "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/The-Principal-Boutique-Hotel.aspx",
+          "status": null
+        }
+      ],
+      "pins_filled": [],
+      "pins_out_of_range": [],
+      "note": "New CIPC incorporations are not scraped; BizPortal is login-only."
+    }
+  ],
+  "last_run": {
+    "ran_at": "2026-11-27T13:06:10Z",
+    "firm_count": 30,
+    "towns_searched": 8,
+    "added": [],
+    "maps_total": 18,
+    "sources_ok": 35,
+    "sources_stale_count": 4,
+    "sources_stale": [
+      {
+        "id": "bdo-circle-seven",
+        "url": "https://restructuring.bdo.co.za/sites/default/files/matters/5115/Second%20Meeting%20Report%20and%20Resolutions.pdf",
+        "status": 404
+      },
+      {
+        "id": "seda-zolu",
+        "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx",
+        "status": null
+      },
+      {
+        "id": "seda-guduza",
+        "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Guduza-Engeneering.aspx",
+        "status": null
+      },
+      {
+        "id": "seda-principal",
+        "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/The-Principal-Boutique-Hotel.aspx",
+        "status": null
+      }
+    ],
+    "pins_filled": [],
+    "pins_out_of_range": [],
+    "note": "New CIPC incorporations are not scraped; BizPortal is login-only."
+  }
+}

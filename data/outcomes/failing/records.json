@@ -21,7 +21,16 @@
     "key_dates": "Voluntary liquidation 2026; stores at Rosebank, Gateway, Cape Town CBD and V&A closed pending a liquidator.",
     "location_detail": "Four stores in Gauteng, KwaZulu-Natal and Western Cape.",
     "founders": "Ahmed Seedat",
-    "cipc": "Not published in the news source"
+    "cipc": "Not published in the news source",
+    "buy_ready": true,
+    "buy_status": "Pending liquidator",
+    "buy_channel": "Grant & Swanepoel Attorneys (liquidator pending per The Witness, Oct 2026)",
+    "price": "Not published",
+    "price_note": "Founder said sale and investment attempts failed; stores shut pending a liquidator. No asking price in the source.",
+    "lat": -26.1604,
+    "lng": 28.05,
+    "geo_label": "Rosebank, Johannesburg (one of four stores)",
+    "geo_precision": "city"
   },
   {
     "id": "wagon-burner-pizza-pub",
@@ -45,7 +54,16 @@
     "key_dates": "Voluntarily liquidated 27 February 2026; creditors’ meetings at Kuils River Magistrate’s Court 2026.",
     "location_detail": "Kuils River / Cape Town Master’s office, Western Cape.",
     "founders": "Not published",
-    "cipc": "Close corporation (in liquidation)"
+    "cipc": "Close corporation (in liquidation)",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Summit Trust (Master, Cape Town)",
+    "price": "Not published",
+    "price_note": "No reserve or asking price on the liquidator estate page. Any sale would be through the appointed liquidators.",
+    "lat": -33.9384,
+    "lng": 18.6852,
+    "geo_label": "Kuils River",
+    "geo_precision": "city"
   },
   {
     "id": "fab-fresh",
@@ -69,7 +87,16 @@
     "key_dates": "Provisional liquidation 17 September 2025; final 7 November 2025; first creditors’ meeting 13 February 2026, Paarl.",
     "location_detail": "Paarl, Western Cape (82 Main Road in registry listings).",
     "founders": "Not published in the liquidation notice",
-    "cipc": "K2015412617 / Fab Fresh (Pty) Ltd"
+    "cipc": "K2015412617 / Fab Fresh (Pty) Ltd",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Summit Trust (Master, Cape Town)",
+    "price": "Not published",
+    "price_note": "No asking price in the liquidation notice. Enquire with the liquidators.",
+    "lat": -33.7268,
+    "lng": 18.9822,
+    "geo_label": "Paarl",
+    "geo_precision": "city"
   },
   {
     "id": "high-tea-cake-shop",
@@ -93,7 +120,16 @@
     "key_dates": "Special resolution 22 December 2025; Gazette 25 September 2026; Master’s ref C75/2026.",
     "location_detail": "Western Cape (Master, Cape Town).",
     "founders": "Not published",
-    "cipc": "2018/327052/07"
+    "cipc": "2018/327052/07",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Master, Cape Town (C75/2026)",
+    "price": "Not published",
+    "price_note": "Gazette winding-up has no published purchase price.",
+    "lat": -33.9322,
+    "lng": 18.4312,
+    "geo_label": "Cape Town (Master’s office)",
+    "geo_precision": "city"
   },
   {
     "id": "circle-seven-trading-879",
@@ -117,7 +153,16 @@
     "key_dates": "Special resolution 20 December 2024; ceased trading before liquidation; s79 report 30 May 2025.",
     "location_detail": "287 Lynnwood Road, Menlo Park, Pretoria.",
     "founders": "Not published",
-    "cipc": "2003/071238/23"
+    "cipc": "2003/071238/23",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "BDO Restructuring (Master’s ref T.177/2025, Pretoria)",
+    "price": "Not published",
+    "price_note": "BDO s79 report estimated an estate deficit of about R3.66 million and trade creditors about R3.32 million. That is a shortfall, not an asking price for the business.",
+    "lat": -25.7576,
+    "lng": 28.2488,
+    "geo_label": "Menlo Park, Pretoria",
+    "geo_precision": "suburb"
   },
   {
     "id": "humble-harrys",
@@ -140,7 +185,16 @@
     "shares": "Owner Paul Economou. Shareholding not published.",
     "key_dates": "Closure announced 4 November 2026.",
     "location_detail": "Shop 25, Leaping Frog Centre, Fourways, Johannesburg.",
-    "founders": "Paul Economou"
+    "founders": "Paul Economou",
+    "buy_ready": false,
+    "buy_status": "Closed — not listed",
+    "buy_channel": "Owner-announced closure; no sale listing in the source",
+    "price": "Not listed",
+    "price_note": "Daily Investor reports a closure announcement, not a business-for-sale listing.",
+    "lat": -26.0296,
+    "lng": 28.0106,
+    "geo_label": "Fourways, Johannesburg",
+    "geo_precision": "suburb"
   },
   {
     "id": "the-views-twenty25",
@@ -163,7 +217,16 @@
     "shares": "Kgolo “DaGuru” Mthembu announced the brand closed. Shareholding not published.",
     "key_dates": "Opened 2021; closure announced 20 April 2026.",
     "location_detail": "Durban, KwaZulu-Natal.",
-    "founders": "Kgolo Mthembu"
+    "founders": "Kgolo Mthembu",
+    "buy_ready": false,
+    "buy_status": "Closed — not listed",
+    "buy_channel": "Owner-announced brand closure; no sale listing in the source",
+    "price": "Not listed",
+    "price_note": "The Citizen reports a closure, not an asking price.",
+    "lat": -29.8461,
+    "lng": 31.012,
+    "geo_label": "Durban",
+    "geo_precision": "city"
   },
   {
     "id": "julios-umhlanga",
@@ -187,7 +250,16 @@
     "key_dates": "2015: Julio’s uMhlanga opened; April 2017: sold by Julio Duarte; 28 February 2025: Umhlanga outlet closed.",
     "location_detail": "Shop 2, 4 Lagoon Drive, Umhlanga Plaza, Umhlanga Rocks, KwaZulu-Natal.",
     "founders": "Julio Duarte (opened the Umhlanga site, 2015). Later operators: Oscar and Monica (De Canha).",
-    "cipc": "Unknown — legal entity and registration number not published."
+    "cipc": "Unknown — legal entity and registration number not published.",
+    "buy_ready": false,
+    "buy_status": "Closed — not listed",
+    "buy_channel": "Outlet closed 28 February 2025; no sale listing in the source",
+    "price": "Not listed",
+    "price_note": "Northglen News reported the Umhlanga site closed. No asking price. A Durban North Julio’s footprint was reported as still operating and is a separate record.",
+    "lat": -29.7253,
+    "lng": 31.0881,
+    "geo_label": "Umhlanga Rocks",
+    "geo_precision": "address"
   },
   {
     "id": "wine-flies",
@@ -211,7 +283,16 @@
     "key_dates": "Special resolution 16 September 2026; Gazette 30 October 2026; Master’s ref C648/2026.",
     "location_detail": "Cape Town winelands tours; Travel Centre, Zonnebloem listed on the operator site.",
     "founders": "Not published",
-    "cipc": "2011/108742/07"
+    "cipc": "2011/108742/07",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Master, Cape Town (C648/2026)",
+    "price": "Not published",
+    "price_note": "Creditors’ voluntary winding-up; no published asking price.",
+    "lat": -33.9316,
+    "lng": 18.4458,
+    "geo_label": "Zonnebloem, Cape Town",
+    "geo_precision": "suburb"
   },
   {
     "id": "at-365-restaurant",
@@ -235,7 +316,16 @@
     "key_dates": "Master’s ref C394/2025; liquidator appointed; meeting advertised 30 October 2026 for 27 November 2026.",
     "location_detail": "Western Cape (Master, Cape Town).",
     "founders": "Not published",
-    "cipc": "2005/031664/23"
+    "cipc": "2005/031664/23",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Master, Cape Town (C394/2025); liquidator appointed",
+    "price": "Not published",
+    "price_note": "First creditors’ meeting advertised; no published asking price.",
+    "lat": -33.9291,
+    "lng": 18.4203,
+    "geo_label": "Cape Town (Master’s office)",
+    "geo_precision": "city"
   },
   {
     "id": "atlantic-palms-hotel",
@@ -259,7 +349,16 @@
     "key_dates": "Special resolution 7 September 2026; Gazette 16 October 2026; Master’s ref C640/2026.",
     "location_detail": "Western Cape (Master, Cape Town).",
     "founders": "Not published",
-    "cipc": "2024/223434/07"
+    "cipc": "2024/223434/07",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Master, Cape Town (C640/2026)",
+    "price": "Not published",
+    "price_note": "Insolvent voluntary winding-up; no published asking price.",
+    "lat": -33.9375,
+    "lng": 18.4281,
+    "geo_label": "Cape Town (Master’s office)",
+    "geo_precision": "city"
   },
   {
     "id": "beyers-chocolates",
@@ -282,6 +381,15 @@
     "shares": "Family chocolate business founded by Kees Beyers. Shareholding not published.",
     "key_dates": "1987 founded; Bedfordview Chocolate Factory café 2024; liquidation process reported April 2026.",
     "location_detail": "Kempton Park, Gauteng.",
-    "founders": "Kees Beyers"
+    "founders": "Kees Beyers",
+    "buy_ready": true,
+    "buy_status": "In liquidation",
+    "buy_channel": "Liquidation process reported April 2026 (Moneyweb / Financial Mail); appointed liquidator not named in that article",
+    "price": "Not published",
+    "price_note": "No sale listing or asking price in the Moneyweb report.",
+    "lat": -26.1054,
+    "lng": 28.2372,
+    "geo_label": "Kempton Park",
+    "geo_precision": "city"
   }
 ]

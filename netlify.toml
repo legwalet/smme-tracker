@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[functions.chat]
+  included_files = ["data/**", "scripts/**"]
+
+[functions.maintenance]
+  included_files = ["data/**", "scripts/**"]
+  schedule = "0 5,11,20 * * *"

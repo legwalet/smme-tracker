@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firms without a listed website — SA SMME Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6efe4;
+      --paper: #fffaf3;
+      --ink: #2b241c;
+      --muted: #6b5e50;
+      --line: rgba(43, 36, 28, 0.08);
+      --terracotta: #c45c26;
+      --sage: #3f6f55;
+      --clay: #9a4a3a;
+      --shadow: 0 10px 28px rgba(80, 48, 20, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fde8c8 0%, transparent 55%),
+        radial-gradient(900px 400px at 110% 8%, #e8f0e4 0%, transparent 50%),
+        var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header, main { max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.25rem 0; }
+    main { padding-bottom: 3.5rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+    }
+    .lede { max-width: 46rem; color: var(--muted); margin: 0; }
+    .need-gps {
+      background: var(--paper);
+      border-radius: 1.15rem;
+      padding: 1.4rem 1.3rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      max-width: 40rem;
+    }
+    .need-gps p { margin: 0; color: var(--muted); }
+    .need-gps strong { color: var(--ink); }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.2rem 0 0.4rem; }
+    .stat {
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      box-shadow: var(--shadow);
+      font-size: 0.92rem;
+    }
+    a { color: var(--terracotta); font-weight: 500; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin: 1.35rem 0 0;
+      border-bottom: 2px solid rgba(43, 36, 28, 0.1);
+    }
+    .site-tab {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.78rem 1.3rem 0.82rem;
+      border-radius: 0.9rem 0.9rem 0 0;
+      border: 1px solid transparent;
+      border-bottom: 0;
+      margin-bottom: -2px;
+      background: transparent;
+    }
+    .site-tab:hover {
+      text-decoration: none;
+      color: var(--terracotta);
+      background: rgba(255, 250, 243, 0.7);
+    }
+    .site-tab.is-current {
+      color: var(--ink);
+      background: var(--paper);
+      border-color: rgba(43, 36, 28, 0.12);
+      box-shadow: 0 -6px 18px rgba(80, 48, 20, 0.06);
+    }
+    .site-tab.is-current:hover { color: var(--ink); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 1.2rem 0 1.1rem;
+    }
+    .toolbar button {
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      background: var(--terracotta);
+      color: var(--paper);
+      cursor: pointer;
+    }
+    .toolbar button:hover { filter: brightness(1.05); }
+    #near-status { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1 1 16rem; }
+    .agent-status {
+      flex-basis: 100%;
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border-radius: 1.15rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      background: #f3e7d6;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.live td:first-child { box-shadow: inset 3px 0 0 var(--sage); }
+    .none { color: var(--muted); }
+    .note { display: block; margin-top: 0.2rem; font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge.live { background: #dceadf; color: #2a5138; }
+    .badge.maps { background: #f3e7d6; color: #8a3d1c; }
+    .badge.closed { background: #f3ddd6; color: #7a3228; }
+    tr.maps td:first-child { box-shadow: inset 3px 0 0 var(--terracotta); }
+    .phone a { font-weight: 600; }
+    .about { max-width: 22rem; }
+    .about .sector {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+    @media (max-width: 720px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { padding: 0.85rem 1rem 1rem; border-bottom: 1px solid var(--line); }
+      tr.live { box-shadow: inset 3px 0 0 var(--sage); }
+      tr.live td:first-child { box-shadow: none; }
+      td { padding: 0.15rem 0; border: 0; }
+      td::before { content: attr(data-label); display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">South Africa · named sample</p>
+    <h1>Firms without a listed website</h1>
+    <p class="lede">Firms with no public company website and a published cell number, within 300 km of your live GPS position. Tracker firms sit first (live, then others). Extra SMMEs from a Google Maps listing search are marked Google Maps. Location is required — the national list is not shown without it.</p>
+    <nav class="site-nav" aria-label="Site">
+      <a class="site-tab" href="index.html">Listings</a>
+      <a class="site-tab is-current" href="missing-websites.html" aria-current="page">Firms without a website</a>
+    </nav>
+    <div class="stats">
+      <span class="stat"><strong id="count-none">—</strong> nearby</span>
+      <span class="stat"><strong id="count-live">—</strong> from tracker</span>
+      <span class="stat"><strong id="count-maps">—</strong> from Google Maps</span>
+      <span class="stat"><strong>300</strong> km radius</span>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <button type="button" id="locate-me">Use my location</button>
+      <button type="button" id="refresh-nearby">Refresh nearby</button>
+      <p id="near-status" aria-live="polite">Waiting for your location to filter firms within 300 km. After GPS is on, the list refreshes every 60 seconds.</p>
+      <p id="agent-status" class="agent-status">Maintenance agent: no run recorded yet.</p>
+    </div>
+    <div id="need-gps" class="need-gps" hidden>
+      <p><strong>Turn on location to see nearby firms.</strong> This list only loads after the browser shares your current position. Enable location for this site, then tap Use my location.</p>
+    </div>
+    <table id="firm-table" hidden>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>What they do</th>
+          <th>Status</th>
+          <th>Phone</th>
+          <th>Province</th>
+          <th>Distance</th>
+        </tr>
+      </thead>
+      <tbody id="firm-rows"></tbody>
+    </table>
+  </main>
+  <script>
+    var DATA_URL = "data/enterprises/all.json";
+    var RADIUS_KM = 300;
+    var REFRESH_MS = 60000;
+    var candidates = [];
+    var here = null;
+    var refreshTimer = null;
+    var watchId = null;
+    var waitingTimer = null;
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function displayName(firm) {
+      return firm.trading_as || firm.name || "";
+    }
+
+    function isLive(firm) {
+      return firm.outcome === "succeeding";
+    }
+
+    function isMaps(firm) {
+      return firm.origin === "maps";
+    }
+
+    function kmBetween(aLat, aLng, bLat, bLng) {
+      var toRad = Math.PI / 180;
+      var dLat = (bLat - aLat) * toRad;
+      var dLng = (bLng - aLng) * toRad;
+      var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(aLat * toRad) * Math.cos(bLat * toRad) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 12742 * Math.asin(Math.min(1, Math.sqrt(s)));
+    }
+
+    function telHref(phone) {
+      var digits = String(phone).replace(/\D/g, "");
+      if (digits.length === 10 && digits.charAt(0) === "0") digits = "27" + digits.slice(1);
+      return "tel:+" + digits;
+    }
+
+    function noWebsite(firm) {
+      return !String(firm.website || "").trim();
+    }
+
+    function hasCell(firm) {
+      return String(firm.phone || "").trim() && firm.phone_kind === "cell";
+    }
+
+    function nearbyRows() {
+      if (!here) return [];
+      return candidates.map(function (firm) {
+        var km = (firm.lat != null && firm.lng != null)
+          ? kmBetween(here.lat, here.lng, firm.lat, firm.lng)
+          : null;
+        return { firm: firm, km: km };
+      }).filter(function (row) {
+        return row.km != null && row.km <= RADIUS_KM;
+      }).sort(function (a, b) {
+        var mapsA = isMaps(a.firm) ? 1 : 0;
+        var mapsB = isMaps(b.firm) ? 1 : 0;
+        if (mapsA !== mapsB) return mapsA - mapsB;
+        var liveA = isLive(a.firm) ? 0 : 1;
+        var liveB = isLive(b.firm) ? 0 : 1;
+        if (liveA !== liveB) return liveA - liveB;
+        if (a.km !== b.km) return a.km - b.km;
+        return displayName(a.firm).localeCompare(displayName(b.firm));
+      });
+    }
+
+    function showGpsPrompt(message) {
+      here = null;
+      document.getElementById("count-none").textContent = "—";
+      document.getElementById("count-live").textContent = "—";
+      document.getElementById("count-maps").textContent = "—";
+      document.getElementById("firm-table").hidden = true;
+      document.getElementById("need-gps").hidden = false;
+      setStatus(message);
+    }
+
+    function render() {
+      var rows = nearbyRows();
+      var fromTracker = rows.filter(function (r) { return !isMaps(r.firm); }).length;
+      var fromMaps = rows.filter(function (r) { return isMaps(r.firm); }).length;
+      document.getElementById("count-none").textContent = String(rows.length);
+      document.getElementById("count-live").textContent = String(fromTracker);
+      document.getElementById("count-maps").textContent = String(fromMaps);
+      document.getElementById("need-gps").hidden = true;
+      document.getElementById("firm-table").hidden = false;
+      var tbody = document.getElementById("firm-rows");
+      if (!rows.length) {
+        tbody.innerHTML = "<tr><td colspan=\"6\" class=\"none\">No matching firms within " + RADIUS_KM + " km of you. Live, no-website firms with a cell stay off this list unless they fall inside that radius.</td></tr>";
+        return;
+      }
+      tbody.innerHTML = rows.map(function (row) {
+        var f = row.firm;
+        var maps = isMaps(f);
+        var live = isLive(f);
+        var status = maps
+          ? "<span class=\"badge maps\">Google Maps</span>"
+          : live
+            ? "<span class=\"badge live\">Live</span>"
+            : "<span class=\"badge closed\">" + esc(f.buy_status || "Not trading") + "</span>";
+        var phone = f.phone
+          ?           "<a href=\"" + esc(telHref(f.phone)) + "\">" + esc(f.phone) + "</a>" +
+            (f.phone_kind ? "<span class=\"note\">" + esc(f.phone_kind) +
+              (maps ? " · Google Maps listing; no company website found" : "") +
+              (f.phone_note ? " · " + esc(f.phone_note) : "") + "</span>" : "")
+          : "<span class=\"none\">Not listed</span>";
+        var dist = row.km == null
+          ? "<span class=\"none\">—</span>"
+          : row.km.toFixed(0) + " km" + (f.geo_label ? "<span class=\"note\">from you to " + esc(f.geo_label) + "</span>" : "");
+        var about = f.about || f.description || f.sector || "";
+        var aboutCell = about
+          ? "<td data-label=\"What they do\" class=\"about\">" +
+              (f.sector ? "<span class=\"sector\">" + esc(f.sector) + "</span>" : "") +
+              esc(about) + "</td>"
+          : "<td data-label=\"What they do\" class=\"none\">Not listed</td>";
+        return "<tr class=\"" + (maps ? "maps" : live ? "live" : "") + "\">" +
+          "<td data-label=\"Company\"><strong>" + esc(displayName(f)) + "</strong>" +
+            (f.name && f.trading_as && f.name !== f.trading_as ? "<span class=\"note\">" + esc(f.name) + "</span>" : "") +
+          "</td>" +
+          aboutCell +
+          "<td data-label=\"Status\">" + status + "</td>" +
+          "<td data-label=\"Phone\" class=\"phone\">" + phone + "</td>" +
+          "<td data-label=\"Province\">" + esc(f.province || "") + "</td>" +
+          "<td data-label=\"Distance\">" + dist + "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function setStatus(text) {
+      document.getElementById("near-status").textContent = text;
+    }
+
+    function stamp() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function applyPosition(pos, source) {
+      here = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      render();
+      var n = nearbyRows().length;
+      var how = source === "auto" ? "auto refresh" : source === "watch" ? "location change" : "refresh";
+      setStatus(
+        (n ? "Showing firms within " + RADIUS_KM + " km of your GPS point. " : "No matching firms within " + RADIUS_KM + " km. ") +
+        "Updated " + stamp() + " (" + how + "). Rechecks every 60 seconds."
+      );
+      startRefreshCycle();
+    }
+
+    function startRefreshCycle() {
+      if (!refreshTimer) {
+        refreshTimer = setInterval(function () { requestLocation(true); }, REFRESH_MS);
+      }
+      if (watchId == null && navigator.geolocation.watchPosition) {
+        watchId = navigator.geolocation.watchPosition(
+          function (pos) { applyPosition(pos, "watch"); },
+          function () {},
+          { enableHighAccuracy: false, timeout: 12000, maximumAge: 15000 }
+        );
+      }
+    }
+
+    function requestLocation(silent) {
+      if (!navigator.geolocation) {
+        showGpsPrompt("This browser has no geolocation API. Enable location in a browser that supports it, then reload.");
+        return;
+      }
+      if (!silent) {
+        setStatus(here ? "Refreshing your location…" : "Asking for your location…");
+        document.getElementById("need-gps").hidden = true;
+      }
+      if (waitingTimer) clearTimeout(waitingTimer);
+      if (!here) {
+        waitingTimer = setTimeout(function () {
+          if (!here) {
+            showGpsPrompt("Location prompt is still open. Allow location for this site, then tap Use my location. The national list is not shown.");
+          }
+        }, 3500);
+      }
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          if (waitingTimer) clearTimeout(waitingTimer);
+          applyPosition(pos, silent ? "auto" : "manual");
+        },
+        function (err) {
+          if (waitingTimer) clearTimeout(waitingTimer);
+          if (here) {
+            setStatus("Could not refresh GPS at " + stamp() + ". Showing the last known position. Tap Refresh nearby to try again.");
+            return;
+          }
+          showGpsPrompt(err && err.code === 1
+            ? "Location permission was declined. Enable location for this site to see nearby firms — the national list is not shown."
+            : "Could not read GPS. Enable location and tap Use my location. The national list is not shown.");
+        },
+        { enableHighAccuracy: false, timeout: 12000, maximumAge: silent ? 0 : 15000 }
+      );
+    }
+
+    Promise.all([
+      fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" }).then(function (res) {
+        if (!res.ok) throw new Error("load");
+        return res.json();
+      }),
+      fetch("data/maps-nearby.json?t=" + Date.now(), { cache: "no-store" }).then(function (res) {
+        if (!res.ok) throw new Error("load");
+        return res.json();
+      })
+    ]).then(function (packs) {
+      var tracker = (Array.isArray(packs[0]) ? packs[0] : []).filter(function (firm) {
+        return noWebsite(firm) && hasCell(firm);
+      });
+      var maps = (Array.isArray(packs[1]) ? packs[1] : []).filter(function (firm) {
+        return noWebsite(firm) && hasCell(firm);
+      });
+      candidates = tracker.concat(maps);
+      requestLocation();
+    }).catch(function () {
+      showGpsPrompt("Could not reach the data file. Serve this folder over http.");
+    });
+
+    fetch("data/maintenance-log.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (log) {
+        var el = document.getElementById("agent-status");
+        var last = log && log.last_run;
+        if (!el || !last) return;
+        el.textContent = "Maintenance agent last run " + last.ran_at +
+          " · maps added " + ((last.added && last.added.length) || 0) +
+          " · sources OK " + (last.sources_ok || 0) +
+          " · stale " + (last.sources_stale_count || 0) +
+          " · pins filled " + ((last.pins_filled && last.pins_filled.length) || 0) + ".";
+      })
+      .catch(function () {});
+
+    document.getElementById("locate-me").addEventListener("click", function () { requestLocation(false); });
+    document.getElementById("refresh-nearby").addEventListener("click", function () { requestLocation(false); });
+  </script>
+  <script src="assets/desk.js" defer></script>
+</body>
+</html>
