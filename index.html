@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SA SMME Tracker — named sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6efe4;
+      --paper: #fffaf3;
+      --ink: #2b241c;
+      --muted: #6b5e50;
+      --line: rgba(43, 36, 28, 0.08);
+      --terracotta: #c45c26;
+      --sage: #3f6f55;
+      --clay: #9a4a3a;
+      --shadow: 0 10px 28px rgba(80, 48, 20, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fde8c8 0%, transparent 55%),
+        radial-gradient(900px 400px at 110% 8%, #e8f0e4 0%, transparent 50%),
+        var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 1.5rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+    }
+    .lede {
+      max-width: 42rem;
+      color: var(--muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+    .stat {
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      box-shadow: var(--shadow);
+      font-size: 0.92rem;
+    }
+    .stat strong { font-weight: 600; }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+    section { margin-top: 2.2rem; }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: 1.55rem;
+      margin: 0 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.up { background: var(--sage); }
+    .dot.down { background: var(--clay); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    article {
+      background: var(--paper);
+      border-radius: 1.15rem;
+      padding: 1.15rem 1.2rem 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-height: 100%;
+    }
+    article h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+    article h3 small {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .meta {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    .meta div { display: flex; gap: 0.45rem; }
+    .meta dt {
+      color: var(--muted);
+      min-width: 4.4rem;
+      font-weight: 500;
+    }
+    .meta dd { margin: 0; }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #efe3d2;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+    .succeeding .pill { background: #dceadf; color: #2a5138; }
+    .failing .pill { background: #f3ddd6; color: #7a3228; }
+    a {
+      color: var(--terracotta);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .contact {
+      background: var(--paper);
+      border-radius: 1.25rem;
+      padding: 1.5rem 1.4rem 1.6rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      max-width: 40rem;
+    }
+    .contact p { color: var(--muted); margin: 0 0 1.1rem; }
+    .desk {
+      background: #f3e7d6;
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      margin: 0 0 1.2rem;
+      font-size: 0.95rem;
+    }
+    .desk strong { display: block; font-family: Fraunces, Georgia, serif; font-weight: 500; margin-bottom: 0.15rem; }
+    .inquiry { display: grid; gap: 0.85rem; }
+    .inquiry label { display: grid; gap: 0.3rem; font-size: 0.88rem; font-weight: 600; }
+    .inquiry input,
+    .inquiry select,
+    .inquiry textarea {
+      font: inherit;
+      font-weight: 400;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.7rem;
+      border: 1px solid #e2d4c2;
+      background: #fff;
+      color: var(--ink);
+    }
+    .inquiry textarea { min-height: 6.5rem; resize: vertical; }
+    .inquiry button {
+      justify-self: start;
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.7rem 1.25rem;
+      background: var(--terracotta);
+      color: #fffaf3;
+      cursor: pointer;
+    }
+    .inquiry button:hover { filter: brightness(1.05); }
+    .inquiry .hint { font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+    .live {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .live button {
+      font: inherit;
+      font-weight: 600;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      background: var(--ink);
+      color: var(--paper);
+      cursor: pointer;
+    }
+    .platform-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .region-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 0.75rem;
+    }
+    .dot.market { background: var(--terracotta); }
+    .grid article {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .grid article:hover,
+    .grid article:focus-visible {
+      outline: 2px solid rgba(196, 92, 38, 0.45);
+      outline-offset: 2px;
+    }
+    .grid article a { position: relative; z-index: 1; }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 36, 28, 0.42);
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .overlay[hidden],
+    .panel[hidden] { display: none !important; }
+    .panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(28rem, 100%);
+      background: var(--paper);
+      box-shadow: -16px 0 40px rgba(80, 48, 20, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+    .panel.open { transform: translateX(0); }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem 0.5rem;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .panel-head h2 small {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .panel-close {
+      flex: none;
+      border: 0;
+      border-radius: 999px;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: #efe3d2;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .panel-body { padding: 0.5rem 1.25rem 2rem; }
+    .panel-body .meta dt { min-width: 7.2rem; }
+    .panel-body .blurb {
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+    @media (max-width: 520px) {
+      header, main { padding-left: 1rem; padding-right: 1rem; }
+      .meta dt { min-width: 3.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">South Africa · named sample</p>
+    <h1>SMME Tracker</h1>
+    <p class="lede" id="lede">A named sample of South African SMMEs — the ones finding traction, and the ones that have closed or gone into liquidation. This is not a national census. Official stock is in the millions (Seda 2024 Q1: about 2.67 million).</p>
+    <div class="stats">
+      <span class="stat"><strong id="count-all">30</strong> firms</span>
+      <span class="stat"><strong id="count-up">18</strong> succeeding</span>
+      <span class="stat"><strong id="count-down">12</strong> failing</span>
+    </div>
+    <p class="live">
+      <button type="button" id="refresh-now">Refresh listings</button>
+      <span id="live-status">Listings reload from the data file every 60 seconds.</span>
+    </p>
+  </header>
+  <main>
+    <section>
+      <h2 id="succeeding-heading"><span class="dot up" aria-hidden="true"></span> Succeeding (18)</h2>
+      <div class="grid" id="succeeding-grid">
+        <article class="succeeding">
+          <h3>AMA X-RAYS</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Health services (medical imaging)</dd></div>
+            <div><dt>Province</dt><dd>Eastern Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2024/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Ariel Robotics</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Technology (drones / logistics)</dd></div>
+            <div><dt>Province</dt><dd>KwaZulu-Natal</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge">Standard Bank</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Cloudy Deliveries</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Transport and logistics (bicycle last-mile)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge">Standard Bank</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Conza's Biscuits <small>Conzas Biscuits in Soweto (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Food manufacturing (biscuits)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://smesouthafrica.co.za/a-multi-award-winning-biscuit-brand-born-in-soweto/">SME South Africa</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Delivery Ka Speed / DKS <small>Delivery Ka Speed Pty Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Transport and logistics</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">medium</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://focusontransport.co.za/dks-drives-township-logistics/">Focus on Transport and Logistics</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Five Star Fire</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Fire safety equipment supply and servicing</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2024/2024-chairmans-award-five-star-fire-thulani-ntshuntshe/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Greener Pastures Recycling Company <small>Greener Pastures Recycling Company (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Green economy (waste management and recycling)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2025/finalists/greener-pastures-recycling-company/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Guduza Engineering</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Mechanical engineering (design, fabrication, installation)</dd></div>
+            <div><dt>Province</dt><dd>Mpumalanga</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Guduza-Engeneering.aspx">Seda success story</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Junction Store / Junction Hardware <small>Steppforward (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Retail (building materials)</dd></div>
+            <div><dt>Province</dt><dd>Limpopo</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2025/finalists/junction-store/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Keiskamma Hygiene Services and Projects</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Cleaning and environmental services</dd></div>
+            <div><dt>Province</dt><dd>Eastern Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge">Standard Bank</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Loago Electrical and Construction <small>Loago Electrical and Construction (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Construction and electrical services</dd></div>
+            <div><dt>Province</dt><dd>North West</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2025/finalists/loago-electrical-and-construction/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Lulu Gas <small>Zolu Trading CC</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Retail (gas, paraffin and diesel)</dd></div>
+            <div><dt>Province</dt><dd>Free State</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx">Seda success story</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Sky Drop</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Water (atmospheric water generation)</dd></div>
+            <div><dt>Province</dt><dd>KwaZulu-Natal</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge">Standard Bank</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Smart Sight South Africa <small>SmartSight South Africa</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Technology (AI wearables)</dd></div>
+            <div><dt>Province</dt><dd>Mpumalanga</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://smesouthafrica.co.za/tea-2025township-economies-drive-south-africas-inclusive-growth-agenda/">SmartSight business profile (2026 edition) and Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>The Principal Boutique Hotel</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering and accommodation (4-star B&amp;B / boutique hotel)</dd></div>
+            <div><dt>Province</dt><dd>Eastern Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/The-Principal-Boutique-Hotel.aspx">Seda success story</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Ukuhamba <small>Ukuhamba Prosthetics and Orthotics (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Healthcare manufacturing (3D-printed prosthetics)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge">Standard Bank</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Vhegies <small>Vhegies (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Agriculture (fresh vegetables)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/tea2025/vhegies/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+        <article class="succeeding">
+          <h3>Zee Organics Haircare</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Health and wellness manufacturing (hair and skin care)</dd></div>
+            <div><dt>Province</dt><dd>KwaZulu-Natal</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://townshipeconomyawards.co.za/media-release/">Township Economy Awards</a></dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="failing-heading"><span class="dot down" aria-hidden="true"></span> Failing (12)</h2>
+      <div class="grid" id="failing-grid">
+        <article class="failing">
+          <h3>AT 365 Restaurant <small>AT 365 Restaurant CC</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering (restaurant)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://za.konkurseridag.com/liquidation/at-365-restaurant-cc/2005-031664-23">Konkurser i dag (Gazette index)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Atlantic Palms Hotel <small>Atlantic Palms Hotel (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering and accommodation (hotel)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://za.konkurseridag.com/liquidation/atlantic-palms-hotel-pty-ltd/2024-223434-07">Konkurser i dag (Gazette index)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Beyers / Sweetie Pie <small>Beyers Chocolates</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Food manufacturing (chocolate)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">medium</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.moneyweb.co.za/news/companies-and-deals/iconic-sweetie-pie-owner-beyers-chocolates-in-liquidation/">Moneyweb</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Circle Seven Trading 879 <small>Circle Seven Trading 879 CC</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering (chain café-bar)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://restructuring.bdo.co.za/sites/default/files/matters/5115/Second%20Meeting%20Report%20and%20Resolutions.pdf">BDO Restructuring (liquidators’ s79 report)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Court Order</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Retail (authenticated sneakers)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng, KwaZulu-Natal, Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://witness.co.za/news/2026/10/20/fan-favourite-shoe-retailer-court-order-shuts-down/">The Witness</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>FabFresh <small>Fab Fresh (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Wholesale / export of fresh fruit</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://summittrust.co.za/estates-list/fab-fresh-pty-ltd/">Summit Trust (liquidators)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>High Tea (the Cake Shop) <small>High Tea (the Cake Shop) Pty Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Food (cake shop / bakery)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://za.konkurseridag.com/liquidation/high-tea-the-cake-shop-pty-ltd/2018-327052-07">Konkurser i dag (Gazette index)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Humble Harry's</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering (neighbourhood restaurant)</dd></div>
+            <div><dt>Province</dt><dd>Gauteng</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://dailyinvestor.com/business/163314/beloved-restaurant-in-south-africas-richest-city-closes-its-doors-after-32-years/">Daily Investor</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Julio's Umhlanga</h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering (Portuguese restaurant)</dd></div>
+            <div><dt>Province</dt><dd>KwaZulu-Natal</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.citizen.co.za/north-glen-news/news-headlines/local-news/2025/03/04/julios-umhlanga-officially-closes-its-doors/">Northglen News / The Citizen</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>The Views at Twenty25 <small>The Views at Twenty25 Urban Grill &amp; Rooftop Lounge</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering (grill and rooftop lounge)</dd></div>
+            <div><dt>Province</dt><dd>KwaZulu-Natal</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://www.citizen.co.za/lifestyle/end-of-an-era-kgolo-daguru-mthembu-announces-closure-of-the-views-at-twenty25-lounge/">The Citizen</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>The Wagon <small>The Wagon Burner Pizza Pub CC</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Catering and accommodation (restaurant / pizza pub)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">small</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://summittrust.co.za/estates-list/the-wagon-burner-pizza-pub-cc-in-liquidation/">Summit Trust (liquidators)</a></dd></div>
+          </dl>
+        </article>
+        <article class="failing">
+          <h3>Wine Flies Wine Tours <small>Wine Flies (Pty) Ltd</small></h3>
+          <dl class="meta">
+            <div><dt>Sector</dt><dd>Tourism (Cape winelands tours)</dd></div>
+            <div><dt>Province</dt><dd>Western Cape</dd></div>
+            <div><dt>Size</dt><dd><span class="pill">micro</span></dd></div>
+            <div><dt>Source</dt><dd><a href="https://za.konkurseridag.com/liquidation/wine-flies-pty-ltd/2011-108742-07">Konkurser i dag (Gazette index)</a></dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="markets" aria-labelledby="markets-heading">
+      <h2 id="markets-heading"><span class="dot market" aria-hidden="true"></span> Where businesses are sold</h2>
+      <p class="lede" style="margin-bottom: 1.2rem;">Real auction houses and marketplaces that sell whole businesses or distressed going concerns — not just domains or equipment. Listings on those sites are separate from this tracker.</p>
+      <p class="region-label">South Africa</p>
+      <div class="grid">
+        <article class="platform-card">
+          <h3>Park Village Auctions</h3>
+          <p>Liquidation and business-rescue sales of going concerns, farms, and trading operations across South Africa.</p>
+          <p><a href="https://www.parkvillageauctions.co.za/">parkvillageauctions.co.za</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>Dynamic Auctioneers</h3>
+          <p>Auction or private-treaty sales of South African trading businesses as going concerns, including for liquidators.</p>
+          <p><a href="https://dynamicauctioneers.co.za/">dynamicauctioneers.co.za</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>Aldes Auctions</h3>
+          <p>Live, online and hybrid auctions of property, hospitality, and whole businesses in South Africa and Namibia.</p>
+          <p><a href="https://aldesauctions.co.za/">aldesauctions.co.za</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>BusinessesForSale.co.za</h3>
+          <p>Classified marketplace for businesses for sale in South Africa — asking-price listings, not a timed auction.</p>
+          <p><a href="https://www.businessesforsale.co.za/">businessesforsale.co.za</a></p>
+        </article>
+      </div>
+      <p class="region-label" style="margin-top: 1.4rem;">International</p>
+      <div class="grid">
+        <article class="platform-card">
+          <h3>Flippa</h3>
+          <p>Global marketplace for websites and online businesses, including an auction-style listing format.</p>
+          <p><a href="https://flippa.com/">flippa.com</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>ExitBid</h3>
+          <p>Timed 5-day auctions for online businesses, SaaS, apps and similar digital assets.</p>
+          <p><a href="https://exitbid.io/">exitbid.io</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>Insolvency E-Market</h3>
+          <p>UK marketplace where insolvency practitioners list distressed businesses and assets for buyers.</p>
+          <p><a href="https://www.insolvencyemarket.co.uk/">insolvencyemarket.co.uk</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>InsolX</h3>
+          <p>Australian exchange for appointment-backed going concerns and distressed firms from liquidators and receivers.</p>
+          <p><a href="https://www.insolx.com.au/marketplace">insolx.com.au</a></p>
+        </article>
+        <article class="platform-card">
+          <h3>BPI Auctions</h3>
+          <p>UK asset-advisory sales of businesses and assets as going concerns, usually by controlled offers.</p>
+          <p><a href="https://www.bpiauctions.com/asset-advisory/business-sales/">bpiauctions.com</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Interested in buying?</h2>
+      <p>If you want to enquire about purchasing one of the listed businesses, send a note to the desk below. None of these firms are listed for sale here unless a source already says so — this is an inquiry channel only.</p>
+      <div class="desk">
+        <strong>Business Sales Desk</strong>
+        Placeholder contact (no live inbox yet): <a href="mailto:salesdesk@example.com">salesdesk@example.com</a>
+      </div>
+      <form class="inquiry" action="mailto:salesdesk@example.com" method="post" enctype="text/plain">
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Email or phone
+          <input type="text" name="contact" autocomplete="email" required>
+        </label>
+        <label>Which business?
+          <select id="business-select" name="business" required>
+            <option value="">Choose a firm…</option>
+            <optgroup label="Succeeding">
+              <option>AMA X-RAYS</option>
+              <option>Ariel Robotics</option>
+              <option>Cloudy Deliveries</option>
+              <option>Conza's Biscuits</option>
+              <option>Delivery Ka Speed / DKS</option>
+              <option>Five Star Fire</option>
+              <option>Greener Pastures Recycling Company</option>
+              <option>Guduza Engineering</option>
+              <option>Junction Store / Junction Hardware</option>
+              <option>Keiskamma Hygiene Services and Projects</option>
+              <option>Loago Electrical and Construction</option>
+              <option>Lulu Gas</option>
+              <option>Sky Drop</option>
+              <option>Smart Sight South Africa</option>
+              <option>The Principal Boutique Hotel</option>
+              <option>Ukuhamba</option>
+              <option>Vhegies</option>
+              <option>Zee Organics Haircare</option>
+            </optgroup>
+            <optgroup label="Failing">
+              <option>AT 365 Restaurant</option>
+              <option>Atlantic Palms Hotel</option>
+              <option>Beyers / Sweetie Pie</option>
+              <option>Circle Seven Trading 879</option>
+              <option>Court Order</option>
+              <option>FabFresh</option>
+              <option>High Tea (the Cake Shop)</option>
+              <option>Humble Harry's</option>
+              <option>Julio's Umhlanga</option>
+              <option>The Views at Twenty25</option>
+              <option>The Wagon</option>
+              <option>Wine Flies Wine Tours</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Short message
+          <textarea name="message" required placeholder="What you are looking for, budget range, or questions for the seller or liquidator."></textarea>
+        </label>
+        <button type="submit">Send inquiry</button>
+        <p class="hint">Submitting opens your email app to the Business Sales Desk placeholder. Nothing is stored on this site.</p>
+      </form>
+    </section>
+  </main>
+  <div class="overlay" id="detail-overlay" hidden></div>
+  <aside class="panel" id="detail-panel" hidden aria-modal="true" role="dialog" aria-labelledby="detail-title">
+    <div class="panel-head">
+      <h2 id="detail-title">Firm</h2>
+      <button type="button" class="panel-close" id="detail-close" aria-label="Close details">×</button>
+    </div>
+    <div class="panel-body" id="detail-body"></div>
+  </aside>
+  <script>
+    (function () {
+      var DATA_URL = "data/enterprises/all.json";
+      var INTERVAL_MS = 60000;
+      var lastFingerprint = "";
+      var firmsById = {};
+
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function displayName(firm) {
+        return firm.trading_as || firm.name || "Unnamed firm";
+      }
+
+      function sortFirms(list) {
+        return list.slice().sort(function (a, b) {
+          return displayName(a).localeCompare(displayName(b), undefined, { sensitivity: "base" });
+        });
+      }
+
+      function cardHtml(firm) {
+        var title = displayName(firm);
+        var legal = firm.name && firm.name !== title
+          ? "<small>" + esc(firm.name) + "</small>"
+          : "";
+        var href = firm.source_url
+          ? "<a href=\"" + esc(firm.source_url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(firm.source_name || "Source") + "</a>"
+          : esc(firm.source_name || "—");
+        var kind = firm.outcome === "failing" ? "failing" : "succeeding";
+        return (
+          "<article class=\"" + kind + "\" data-id=\"" + esc(firm.id) + "\" tabindex=\"0\" role=\"button\" aria-label=\"Open details for " + esc(title) + "\">" +
+            "<h3>" + esc(title) + legal + "</h3>" +
+            "<dl class=\"meta\">" +
+              "<div><dt>Sector</dt><dd>" + esc(firm.sector || "—") + "</dd></div>" +
+              "<div><dt>Province</dt><dd>" + esc(firm.province || "—") + "</dd></div>" +
+              "<div><dt>Size</dt><dd><span class=\"pill\">" + esc(firm.size || "—") + "</span></dd></div>" +
+              "<div><dt>Source</dt><dd>" + href + "</dd></div>" +
+            "</dl>" +
+          "</article>"
+        );
+      }
+
+      function row(label, valueHtml) {
+        return "<div><dt>" + esc(label) + "</dt><dd>" + valueHtml + "</dd></div>";
+      }
+
+      function openDetail(id) {
+        var firm = firmsById[id];
+        if (!firm) return;
+        var title = displayName(firm);
+        var legal = firm.name && firm.name !== title ? "<small>" + esc(firm.name) + "</small>" : "";
+        document.getElementById("detail-title").innerHTML = esc(title) + legal;
+        var src = firm.source_url
+          ? "<a href=\"" + esc(firm.source_url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(firm.source_name || "Source") + "</a>"
+          : esc(firm.source_name || "—");
+        var body = "";
+        if (firm.description) body += "<p class=\"blurb\">" + esc(firm.description) + "</p>";
+        body += "<dl class=\"meta\">" +
+          row("Outcome", "<span class=\"pill\">" + esc(firm.outcome || "—") + "</span>") +
+          row("Sector", esc(firm.sector || "—")) +
+          row("Province", esc(firm.province || "—")) +
+          row("Size", "<span class=\"pill\">" + esc(firm.size || "—") + "</span>") +
+          row("Size basis", esc(firm.size_basis || "—")) +
+          row("Founded", esc(firm.year_founded || "Not published")) +
+          row("Key dates", esc(firm.key_dates || "—")) +
+          row("Employees", esc(firm.employees || "Not published")) +
+          row("Revenue", esc(firm.revenue_band || "Not published")) +
+          row("Founders", esc(firm.founders || "Not published")) +
+          row("Ownership / shares", esc(firm.ownership || firm.shares || "Unknown — shareholding not published in the source")) +
+          row("Location", esc(firm.location_detail || firm.province || "—")) +
+          (firm.cipc ? row("CIPC / ref", esc(firm.cipc)) : "") +
+          row("Source", src + (firm.source_date ? " · " + esc(firm.source_date) : "")) +
+          "</dl>";
+        document.getElementById("detail-body").innerHTML = body;
+        var overlay = document.getElementById("detail-overlay");
+        var panel = document.getElementById("detail-panel");
+        overlay.hidden = false;
+        panel.hidden = false;
+        overlay.classList.add("open");
+        panel.classList.add("open");
+        document.getElementById("detail-close").focus();
+      }
+
+      function closeDetail() {
+        var overlay = document.getElementById("detail-overlay");
+        var panel = document.getElementById("detail-panel");
+        overlay.classList.remove("open");
+        panel.classList.remove("open");
+        setTimeout(function () {
+          overlay.hidden = true;
+          panel.hidden = true;
+        }, 250);
+      }
+
+      function optionsHtml(list, label) {
+        if (!list.length) return "";
+        return "<optgroup label=\"" + esc(label) + "\">" +
+          list.map(function (firm) {
+            return "<option>" + esc(displayName(firm)) + "</option>";
+          }).join("") +
+          "</optgroup>";
+      }
+
+      function stamp() {
+        return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      function render(firms) {
+        var succeeding = sortFirms(firms.filter(function (f) { return f.outcome !== "failing"; }));
+        var failing = sortFirms(firms.filter(function (f) { return f.outcome === "failing"; }));
+        document.getElementById("succeeding-grid").innerHTML = succeeding.map(cardHtml).join("");
+        document.getElementById("failing-grid").innerHTML = failing.map(cardHtml).join("");
+        document.getElementById("succeeding-heading").innerHTML =
+          "<span class=\"dot up\" aria-hidden=\"true\"></span> Succeeding (" + succeeding.length + ")";
+        document.getElementById("failing-heading").innerHTML =
+          "<span class=\"dot down\" aria-hidden=\"true\"></span> Failing (" + failing.length + ")";
+        document.getElementById("count-all").textContent = String(firms.length);
+        document.getElementById("count-up").textContent = String(succeeding.length);
+        document.getElementById("count-down").textContent = String(failing.length);
+        var select = document.getElementById("business-select");
+        var chosen = select.value;
+        select.innerHTML = "<option value=\"\">Choose a firm…</option>" +
+          optionsHtml(succeeding, "Succeeding") +
+          optionsHtml(failing, "Failing");
+        if (chosen) select.value = chosen;
+        document.getElementById("live-status").textContent =
+          "Updated " + stamp() + " · checks every 60 seconds.";
+      }
+
+      function load(manual) {
+        var status = document.getElementById("live-status");
+        if (manual) status.textContent = "Updating…";
+        fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Could not load listings");
+            return res.json();
+          })
+          .then(function (firms) {
+            if (!Array.isArray(firms)) throw new Error("Unexpected data");
+            var fingerprint = JSON.stringify(firms);
+            if (fingerprint === lastFingerprint && !manual) {
+              status.textContent = "Checked " + stamp() + " · no changes.";
+              return;
+            }
+            lastFingerprint = fingerprint;
+            firmsById = {};
+            firms.forEach(function (firm) { firmsById[firm.id] = firm; });
+            render(firms);
+          })
+          .catch(function () {
+            status.textContent = "Could not reach the data file. Serve this folder over http (not a file:// page). Last try " + stamp() + ".";
+          });
+      }
+
+      document.getElementById("refresh-now").addEventListener("click", function () { load(true); });
+      document.getElementById("succeeding-grid").addEventListener("click", onCardActivate);
+      document.getElementById("failing-grid").addEventListener("click", onCardActivate);
+      document.getElementById("succeeding-grid").addEventListener("keydown", onCardKey);
+      document.getElementById("failing-grid").addEventListener("keydown", onCardKey);
+      document.getElementById("detail-close").addEventListener("click", closeDetail);
+      document.getElementById("detail-overlay").addEventListener("click", closeDetail);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeDetail();
+      });
+      function onCardActivate(event) {
+        if (event.target.closest("a")) return;
+        var card = event.target.closest("article[data-id]");
+        if (card) openDetail(card.getAttribute("data-id"));
+      }
+      function onCardKey(event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        var card = event.target.closest("article[data-id]");
+        if (!card) return;
+        event.preventDefault();
+        openDetail(card.getAttribute("data-id"));
+      }
+      load(true);
+      setInterval(function () { load(false); }, INTERVAL_MS);
+    })();
+  </script>
+</body>
+</html>
+
+

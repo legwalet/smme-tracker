@@ -1,0 +1,66 @@
+{
+  "pulled_at": "2026-11-27",
+  "sites": [
+    {
+      "agency": "Department of Small Business Development (DSBD)",
+      "urls": [
+        "https://www.dsbd.gov.za/",
+        "https://www.dsbd.gov.za/reports",
+        "https://static.pmg.org.za/DSBD_2025-26_Annual_Report.pdf"
+      ],
+      "homepage_fetch": "timed out",
+      "what_returned": [
+        "No public named SMME register.",
+        "DSBD Annual Report 2025/26 (PMG copy): IMEDP supported 2,490 informal/micro enterprises vs target 2,000 (1,500 women-owned, 223 PWD-owned).",
+        "257 MSMEs/co-ops exposed to global markets (target 200).",
+        "DSBD is building a database of SEDFA-supported businesses (not published).",
+        "Ministerial notes (2026): aim to support 1 million MSMEs/co-ops this administration; Q1 2026/27 R136m to 1,886 women-owned enterprises; 7,897 women-owned businesses got enterprise-development support.",
+        "MSME Funding Policy still cites FinScope 2020 (~3.2 million MSMEs, 40% GDP, 87% employment) \u2014 advocacy figures, not Stats SA national accounts."
+      ]
+    },
+    {
+      "agency": "Small Enterprise Development Agency (Seda)",
+      "urls": [
+        "https://www.seda.org.za/",
+        "https://www.seda.org.za/Publications/Pages/Research-Publications.aspx",
+        "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx"
+      ],
+      "homepage_fetch": "HTTP 500; research publications page 404",
+      "what_returned": [
+        "Latest listed SMME Quarterly is 2024 Q1 (not a named register).",
+        "SMME Quarterly 2024 Q1 (cited in National Minimum Wage Commission, Dec 2024): 2,670,569 SMMEs; 789,833 formal; 1,804,434 informal; 11,352,824 jobs.",
+        "Named success stories (2023): Zolu Trading CC, Guduza Engineering, The Principal Boutique Hotel \u2014 added to this sample.",
+        "Seda has merged into SEDFA; site is unstable."
+      ]
+    },
+    {
+      "agency": "Statistics South Africa (Stats SA)",
+      "urls": [
+        "https://www.statssa.gov.za/",
+        "https://www.statssa.gov.za/publications/P0211/Media%20Release%20QLFS%20Q1%202026.pdf",
+        "https://www.statssa.gov.za/publications/P0276/P02762023.pdf"
+      ],
+      "homepage_fetch": "loaded; no named firm list",
+      "what_returned": [
+        "QLFS Q1 2026: unemployment 32.7%; employed 16.8 million; informal sector employment 3.54 million (down 127,000 q/q); formal 12.11 million. Informality series only comparable from Q3 2025.",
+        "SESE 2023 (P0276): 1.9 million persons ran non-VAT informal businesses (1.7 million of them in the informal sector). 98.4% had one business. Trade 48.2%. Gauteng 28.9% of informal businesses. No named enterprises.",
+        "No public SMME firm register. SESE is a sample of unregistered businesses, not a directory."
+      ]
+    }
+  ],
+  "comparison_with_sample": {
+    "sample_size_before_seda_additions": 27,
+    "overlap_named_firms": "None of the original 27 appear in DSBD, Seda or Stats SA statistical releases. Three Seda success-story firms were added (Zolu, Guduza, Principal Boutique Hotel).",
+    "contradictions": [
+      "Official stock of SMMEs is in the millions (Seda ~2.67 million in 2024 Q1; FinScope/DSBD policy ~3.2\u20133.9 million; SESE ~1.9 million informal owners in 2023). This tracker is a named sample of 30, not a census.",
+      "GDP/jobs claims in DSBD funding policy (40% GDP, 87% jobs) are much higher than TIPS/Stats SA value-added work used earlier (~19% GDP formal small + ~5% informal).",
+      "Seda job count (~11.4 million in SMMEs, 2024 Q1) is not the same as Stats SA informal-sector employment (3.54 million people in Q1 2026) \u2014 different definitions.",
+      "Government sources do not classify named firms as succeeding vs failing; they publish programme counts and labour aggregates."
+    ],
+    "additional_firms_added": [
+      "zolu-trading",
+      "guduza-engineering",
+      "principal-boutique-hotel"
+    ]
+  }
+}

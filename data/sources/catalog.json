@@ -1,0 +1,366 @@
+[
+  {
+    "id": "sme-sa-conzas",
+    "name": "SME South Africa — Conza’s Biscuits",
+    "url": "https://smesouthafrica.co.za/a-multi-award-winning-biscuit-brand-born-in-soweto/",
+    "date": "2026-01-07",
+    "used_for": [
+      "conzas-biscuits"
+    ]
+  },
+  {
+    "id": "sme-sa-tea-2025",
+    "name": "SME South Africa — TEA 2025 winners",
+    "url": "https://smesouthafrica.co.za/tea-2025township-economies-drive-south-africas-inclusive-growth-agenda/",
+    "date": "2025-12-04",
+    "used_for": [
+      "conzas-biscuits",
+      "smart-sight",
+      "zee-organics",
+      "greener-pastures-recycling"
+    ]
+  },
+  {
+    "id": "focus-on-transport-dks",
+    "name": "Focus on Transport and Logistics — Delivery Ka Speed",
+    "url": "https://focusontransport.co.za/dks-drives-township-logistics/",
+    "date": "2025-12-09",
+    "used_for": [
+      "delivery-ka-speed"
+    ]
+  },
+  {
+    "id": "standard-bank-kasi-sme-2025",
+    "name": "Standard Bank — 2025 Kasi SME National Pitch Challenge",
+    "url": "https://www.standardbank.co.za/southafrica/news-and-media/newsroom/cloudy-deliveries-takes-top-prize-at-2025-standard-bank-kasi-sme-national-pitch-challenge",
+    "date": "2025-09-01",
+    "used_for": [
+      "cloudy-deliveries",
+      "ukuhamba",
+      "keiskamma-hygiene",
+      "ariel-robotics",
+      "sky-drop"
+    ]
+  },
+  {
+    "id": "tea-junction-store",
+    "name": "Township Economy Awards — Junction Store / Steppforward",
+    "url": "https://townshipeconomyawards.co.za/tea2025/finalists/junction-store/",
+    "date": "2025",
+    "used_for": [
+      "steppforward-junction-store"
+    ]
+  },
+  {
+    "id": "tea-loago",
+    "name": "Township Economy Awards — Loago Electrical",
+    "url": "https://townshipeconomyawards.co.za/tea2025/finalists/loago-electrical-and-construction/",
+    "date": "2025",
+    "used_for": [
+      "loago-electrical"
+    ]
+  },
+  {
+    "id": "tea-media-release",
+    "name": "Township Economy Awards — media release",
+    "url": "https://townshipeconomyawards.co.za/media-release/",
+    "date": "2025",
+    "used_for": [
+      "zee-organics",
+      "greener-pastures-recycling"
+    ]
+  },
+  {
+    "id": "tea-greener-pastures",
+    "name": "Township Economy Awards — Greener Pastures Recycling",
+    "url": "https://townshipeconomyawards.co.za/tea2025/finalists/greener-pastures-recycling-company/",
+    "date": "2025",
+    "used_for": [
+      "greener-pastures-recycling"
+    ]
+  },
+  {
+    "id": "tea-vhegies",
+    "name": "Township Economy Awards — Vhegies",
+    "url": "https://townshipeconomyawards.co.za/tea2025/vhegies/",
+    "date": "2025",
+    "used_for": [
+      "vhegies"
+    ]
+  },
+  {
+    "id": "tea-2024",
+    "name": "Township Economy Awards 2024",
+    "url": "https://townshipeconomyawards.co.za/tea2024/",
+    "date": "2024",
+    "used_for": [
+      "ama-x-rays",
+      "five-star-fire",
+      "delivery-ka-speed"
+    ]
+  },
+  {
+    "id": "tea-five-star",
+    "name": "Township Economy Awards — Five Star Fire",
+    "url": "https://townshipeconomyawards.co.za/tea2024/2024-chairmans-award-five-star-fire-thulani-ntshuntshe/",
+    "date": "2024",
+    "used_for": [
+      "five-star-fire"
+    ]
+  },
+  {
+    "id": "witness-court-order",
+    "name": "The Witness — Court Order liquidation",
+    "url": "https://witness.co.za/news/2026/10/20/fan-favourite-shoe-retailer-court-order-shuts-down/",
+    "date": "2026-10-20",
+    "used_for": [
+      "court-order"
+    ]
+  },
+  {
+    "id": "summit-wagon",
+    "name": "Summit Trust — Wagon Burner Pizza Pub CC",
+    "url": "https://summittrust.co.za/estates-list/the-wagon-burner-pizza-pub-cc-in-liquidation/",
+    "date": "2026-05-25",
+    "used_for": [
+      "wagon-burner-pizza-pub"
+    ]
+  },
+  {
+    "id": "summit-fab-fresh",
+    "name": "Summit Trust — Fab Fresh (Pty) Ltd",
+    "url": "https://summittrust.co.za/estates-list/fab-fresh-pty-ltd/",
+    "date": "2025-10-31",
+    "used_for": [
+      "fab-fresh"
+    ]
+  },
+  {
+    "id": "konkurser-high-tea",
+    "name": "Konkurser i dag — High Tea (the Cake Shop)",
+    "url": "https://za.konkurseridag.com/liquidation/high-tea-the-cake-shop-pty-ltd/2018-327052-07",
+    "date": "2026-09-25",
+    "used_for": [
+      "high-tea-cake-shop"
+    ]
+  },
+  {
+    "id": "bdo-circle-seven",
+    "name": "BDO — Circle Seven Trading 879 CC s79 report",
+    "url": "https://restructuring.bdo.co.za/sites/default/files/matters/5115/Second%20Meeting%20Report%20and%20Resolutions.pdf",
+    "date": "2025-05-30",
+    "used_for": [
+      "circle-seven-trading-879"
+    ]
+  },
+  {
+    "id": "daily-investor-humble-harrys",
+    "name": "Daily Investor — Humble Harry’s closure",
+    "url": "https://dailyinvestor.com/business/163314/beloved-restaurant-in-south-africas-richest-city-closes-its-doors-after-32-years/",
+    "date": "2026-11-04",
+    "used_for": [
+      "humble-harrys"
+    ]
+  },
+  {
+    "id": "citizen-views-twenty25",
+    "name": "The Citizen — The Views at Twenty25",
+    "url": "https://www.citizen.co.za/lifestyle/end-of-an-era-kgolo-daguru-mthembu-announces-closure-of-the-views-at-twenty25-lounge/",
+    "date": "2026-04-20",
+    "used_for": [
+      "the-views-twenty25"
+    ]
+  },
+  {
+    "id": "northglen-julios",
+    "name": "Northglen News — Julio’s Umhlanga",
+    "url": "https://www.citizen.co.za/north-glen-news/news-headlines/local-news/2025/03/04/julios-umhlanga-officially-closes-its-doors/",
+    "date": "2025-03-04",
+    "used_for": [
+      "julios-umhlanga"
+    ]
+  },
+  {
+    "id": "konkurser-wine-flies",
+    "name": "Konkurser i dag — Wine Flies (Pty) Ltd",
+    "url": "https://za.konkurseridag.com/liquidation/wine-flies-pty-ltd/2011-108742-07",
+    "date": "2026-10-30",
+    "used_for": [
+      "wine-flies"
+    ]
+  },
+  {
+    "id": "konkurser-at-365",
+    "name": "Konkurser i dag — AT 365 Restaurant CC",
+    "url": "https://za.konkurseridag.com/liquidation/at-365-restaurant-cc/2005-031664-23",
+    "date": "2026-10-30",
+    "used_for": [
+      "at-365-restaurant"
+    ]
+  },
+  {
+    "id": "konkurser-atlantic-palms",
+    "name": "Konkurser i dag — Atlantic Palms Hotel",
+    "url": "https://za.konkurseridag.com/liquidation/atlantic-palms-hotel-pty-ltd/2024-223434-07",
+    "date": "2026-10-16",
+    "used_for": [
+      "atlantic-palms-hotel"
+    ]
+  },
+  {
+    "id": "moneyweb-beyers",
+    "name": "Moneyweb — Beyers Chocolates liquidation",
+    "url": "https://www.moneyweb.co.za/news/companies-and-deals/iconic-sweetie-pie-owner-beyers-chocolates-in-liquidation/",
+    "date": "2026-04-25",
+    "used_for": [
+      "beyers-chocolates"
+    ]
+  },
+  {
+    "id": "seda-zolu",
+    "name": "Seda — Zolu Trading CC",
+    "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Zolu-Trading-CC.aspx",
+    "date": "2023",
+    "used_for": [
+      "zolu-trading"
+    ]
+  },
+  {
+    "id": "seda-guduza",
+    "name": "Seda — Guduza Engineering",
+    "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/Guduza-Engeneering.aspx",
+    "date": "2023",
+    "used_for": [
+      "guduza-engineering"
+    ]
+  },
+  {
+    "id": "seda-principal",
+    "name": "Seda — The Principal Boutique Hotel",
+    "url": "https://www.seda.org.za/WhatsHappening/SuccessStories/Pages/2023%20Success%20stories/The-Principal-Boutique-Hotel.aspx",
+    "date": "2023",
+    "used_for": [
+      "principal-boutique-hotel"
+    ]
+  },
+  {
+    "id": "sme-sa-kasi-sme-2025",
+    "name": "SME South Africa — Kasi SME Pitch Challenge winners",
+    "url": "https://smesouthafrica.co.za/kasi-sme-pitch-challenge-winners-conquer-and-create/",
+    "date": "2025-09-04",
+    "used_for": [
+      "cloudy-deliveries",
+      "keiskamma-hygiene",
+      "ariel-robotics",
+      "sky-drop"
+    ]
+  },
+  {
+    "id": "sowetan-cloudy-2025",
+    "name": "Sowetan — Cloudy Deliveries Kasi SME win",
+    "url": "https://www.sowetan.co.za/news/2025-08-28-watch-bicycle-delivery-service-pitch-bags-top-prize-in-kasi-sme-challenge/",
+    "date": "2025-08-28",
+    "used_for": [
+      "cloudy-deliveries"
+    ]
+  },
+  {
+    "id": "groundup-cloudy-2025",
+    "name": "GroundUp — Cloudy Deliveries in Langa",
+    "url": "https://groundup.org.za/article/homegrown-bicycle-delivery-service-creates-youth-jobs-in-langa/",
+    "date": "2025-10-26",
+    "used_for": [
+      "cloudy-deliveries"
+    ]
+  },
+  {
+    "id": "rtm-cloudy-2024",
+    "name": "DHL GIBS Route to Market — Colin Mkosi / Cloudy Deliveries",
+    "url": "https://routetomarket.co.za/colin-mkosi-cloudy-deliveries/",
+    "date": "2024",
+    "used_for": [
+      "cloudy-deliveries"
+    ]
+  },
+  {
+    "id": "bambelela-cloudy-2025",
+    "name": "Hollywood Foundation — Bambelela Business Awards 2025",
+    "url": "https://hollywoodfoundation.co.za/enterprise-and-supplier-development/hollywood-foundation-champions-digital-innovation-and-empowers-smmes-at-the-2025-western-cape-bambelela-business-awards/",
+    "date": "2025-06",
+    "used_for": [
+      "cloudy-deliveries"
+    ]
+  },
+  {
+    "id": "ort-keiskamma",
+    "name": "ORT SA Business Directory — Keiskamma Hygiene",
+    "url": "https://ortsabizdirectory.co.za/businesses/keiskamma-hygiene-services-and-projects/",
+    "date": "undated",
+    "used_for": [
+      "keiskamma-hygiene"
+    ]
+  },
+  {
+    "id": "ezimtoti-ariel-2025",
+    "name": "Ezimtoti News — Ariel Robotics / Landile Mabele",
+    "url": "https://ezimtotinews.africa/help-at-hand-for-kasi-businesses-to-thrive/",
+    "date": "2025-08",
+    "used_for": [
+      "ariel-robotics"
+    ]
+  },
+  {
+    "id": "kzn-top-ariel",
+    "name": "KZN Top Business Nexus — Ariel Robotics (Pty) Ltd",
+    "url": "https://app.kzntopbusiness.com/public/member/6ad75d1b1d6ff8f518df7f97",
+    "date": "undated",
+    "used_for": [
+      "ariel-robotics"
+    ]
+  },
+  {
+    "id": "ukzn-rledi-sky-drop",
+    "name": "UKZN RLEDI — Sky Drop",
+    "url": "https://rledi.ukzn.ac.za/rledi-champions/sky-drop/",
+    "date": "undated",
+    "used_for": [
+      "sky-drop"
+    ]
+  },
+  {
+    "id": "south-coast-herald-sky-drop-2026",
+    "name": "South Coast Herald — Sky Drop / Nomcebo Nzimakwe",
+    "url": "https://www.citizen.co.za/south-coast-herald/news-headlines/local-news/2026/07/13/making-water-out-of-air/",
+    "date": "2026-07-13",
+    "used_for": [
+      "sky-drop"
+    ]
+  },
+  {
+    "id": "invest-kzn-shero-sky-drop-2026",
+    "name": "Invest KZN South Coast — Gagasi FM Shero Awards 2026",
+    "url": "https://www.investkznsouthcoast.co.za/2026/09/03/south-coast-women-shine-at-gagasi-fm-shero-awards/",
+    "date": "2026-08-31",
+    "used_for": [
+      "sky-drop"
+    ]
+  },
+  {
+    "id": "northglen-julios-cabana-2018",
+    "name": "Northglen News — Julio Duarte / Julio’s Cabana history",
+    "url": "https://www.citizen.co.za/north-glen-news/news-headlines/2018/04/20/julios-cabana-theres-no-place-quite-like-home/",
+    "date": "2018-04-20",
+    "used_for": [
+      "julios-umhlanga"
+    ]
+  },
+  {
+    "id": "restaurants-inumhlanga-julios",
+    "name": "Restaurants in Umhlanga — Julio’s Umhlanga listing",
+    "url": "https://www.restaurantsinumhlanga.co.za/Restaurants/julios-umhlanga-restaurant/",
+    "date": "undated",
+    "used_for": [
+      "julios-umhlanga"
+    ]
+  }
+]
