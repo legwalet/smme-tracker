@@ -1,4 +1,5 @@
 import { loadContext, missedSchedule, liteSourceCheck, SLOTS_SAST } from "./_lib/context.mjs";
+import { businessReply, marketsReply } from "./_lib/business-markets.mjs";
 import { handler as maintenanceHandler } from "./maintenance.mjs";
 
 function firmLines(firms, limit = 12) {
@@ -15,8 +16,13 @@ function answer(q, ctx, watchdog) {
   const counts = ctx.counts;
 
   if (!text) {
-    return "Ask me about listings, the map, missing websites, Maps finds, or whether the maintenance agent is running.";
+    return "Ask me about listings, the map, the agent, how to run a business, or how stock markets work.";
   }
+
+  const market = marketsReply(lower);
+  if (market) return market;
+  const biz = businessReply(lower);
+  if (biz) return biz;
 
   if (/agent|maintenance|launch|cron|schedule|watchdog|restart|running/.test(lower)) {
     const slots = SLOTS_SAST.map((s) => s.label).join(", ");
@@ -72,7 +78,7 @@ function answer(q, ctx, watchdog) {
     return `${named.trading_as || named.name} is ${named.outcome} in ${named.province}. ${named.about || named.description || named.sector}. Phone: ${named.phone || "not listed"}. Website in data: ${named.website || "none"}.`;
   }
 
-  return `I watch this sample: ${counts.firms} firms on index.html, ${counts.maps} Maps extras, 300 km GPS filter on missing-websites.html, and the maintenance agent (${watchdog.watchdog}). Last Python run: ${last ? last.ran_at : "none"}. Ask about a firm, the agent schedule, stale sources, or the map.`;
+  return `I watch this sample: ${counts.firms} firms on index.html, ${counts.maps} Maps extras, 300 km GPS filter on missing-websites.html, and the maintenance agent (${watchdog.watchdog}). Last Python run: ${last ? last.ran_at : "none"}. Ask about a firm, the agent, running a business, or investing.`;
 }
 
 export async function handler(event) {
