@@ -17,6 +17,34 @@
   style.textContent = CSS;
   document.head.appendChild(style);
 
+  function deskId() {
+    var k = "smme-desk-id";
+    var id = localStorage.getItem(k);
+    if (!id) {
+      id = "d-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem(k, id);
+    }
+    return id;
+  }
+
+  function loadLocalMem() {
+    try {
+      return JSON.parse(localStorage.getItem("smme-desk-mem") || "null") || { learned: [], userName: "", place: "", lastTopic: "" };
+    } catch {
+      return { learned: [], userName: "", place: "", lastTopic: "" };
+    }
+  }
+
+  function saveLocalMem(mem) {
+    if (!mem) return;
+    localStorage.setItem("smme-desk-mem", JSON.stringify({
+      learned: mem.learned || [],
+      userName: mem.userName || "",
+      place: mem.place || "",
+      lastTopic: mem.lastTopic || ""
+    }));
+  }
+
   var root = document.createElement("div");
   root.id = "desk-root";
   root.innerHTML =
@@ -24,7 +52,7 @@
       "<header>Tracker desk</header>" +
       '<div id="desk-log"></div>' +
       '<form id="desk-form">' +
-        '<input name="q" autocomplete="off" placeholder="Listings, agent, business, or markets">' +
+        '<input name="q" autocomplete="off" placeholder="Say hello, or ask anything">' +
         "<button type=\"submit\">Send</button>" +
       "</form>" +
     "</div>" +
@@ -34,6 +62,7 @@
   var logEl = document.getElementById("desk-log");
   var toggle = document.getElementById("desk-toggle");
   var form = document.getElementById("desk-form");
+  var localMem = loadLocalMem();
 
   function add(who, text) {
     var p = document.createElement("p");
@@ -43,7 +72,10 @@
     logEl.scrollTop = logEl.scrollHeight;
   }
 
-  add("desk", "Ask about listings, the agent, how to run a business, or how stock markets work. I do not give personal stock picks.");
+  var hello = localMem.userName
+    ? "Hello, " + localMem.userName + "." + (localMem.lastTopic ? " We were on " + localMem.lastTopic + "." : "")
+    : "Hello. Ask about listings, the agent, running a business, or markets — or just say hi.";
+  add("desk", hello);
 
   toggle.addEventListener("click", function () {
     var open = root.classList.toggle("open");
@@ -51,23 +83,26 @@
   });
 
   function localFallback(q) {
+    var lower = q.toLowerCase();
+    if (/^(hi|hello|hey|howzit)\b/.test(lower)) {
+      return localMem.userName ? "Hello, " + localMem.userName + "." : "Hello. What do you want to look at?";
+    }
     return fetch("data/maintenance-log.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (log) {
         var last = log && log.last_run;
-        var lower = q.toLowerCase();
         if (/stock|share|jse|invest|etf/.test(lower)) {
-          return "General market notes only — not personal advice. A share is a slice of a company; the price is what the next buyer will pay. Prefer a diversified low-cost index fund over a single tip. Avoid guaranteed-return WhatsApp picks, penny stocks, and money you need for rent or payroll. Listed shares are not the same as this tracker’s liquidation ‘ready to buy’ firms.";
+          return "General market notes only — not personal advice. Prefer a diversified low-cost index fund over a single tip. Avoid guaranteed WhatsApp picks and money you need for rent.";
         }
         if (/business|run a|cash flow|customer|smmes?/.test(lower)) {
-          return "What matters in a small business: paying customers, cash in the bank, a tight offer, and books you can trust (VAT/PAYE/CIPC on time). What usually does not: a fancy website, a perfect logo, or five products before one works. Buy a liquidated estate only after you know which assets and licences actually transfer.";
+          return "What matters: paying customers, cash, a tight offer, and books you can trust. A fancy website can wait.";
         }
         if (/agent|maintenance|schedule/.test(lower)) {
           return last
-            ? "Last Python maintenance run " + last.ran_at + ". Schedule is 07:00, 13:00 and 22:00 SAST. On this local server I cannot call Netlify; use scripts/maintenance-ctl.sh start on the Mac, or deploy so /.netlify/functions/chat can watchdog the job."
-            : "No maintenance run recorded. Start the agent with scripts/maintenance-ctl.sh start.";
+            ? "Last Python maintenance run " + last.ran_at + ". Schedule is 07:00, 13:00 and 22:00 SAST."
+            : "No maintenance run recorded.";
         }
-        return "Local file server has no Netlify functions. After Git/Netlify deploy I can use the full desk. Meanwhile: 30 named firms, missing-websites.html for no-site + cell within 300 km, plus business and market notes above.";
+        return "This local page cannot reach Netlify functions, so I cannot look up the live web or save cloud memory. After Git deploys to Netlify, say hello again and I will remember.";
       });
   }
 
@@ -81,7 +116,7 @@
     fetch("/.netlify/functions/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: q })
+      body: JSON.stringify({ message: q, deskId: deskId(), memory: loadLocalMem() })
     })
       .then(function (res) {
         if (!res.ok) throw new Error("function");
@@ -89,6 +124,7 @@
       })
       .then(function (data) {
         add("desk", data.reply || "No reply.");
+        if (data.memory) saveLocalMem(data.memory);
       })
       .catch(function () {
         localFallback(q).then(function (text) { add("desk", text); });

@@ -4,7 +4,7 @@ A register of **real, named** South African small, medium and micro enterprises,
 
 A static listing page (`index.html`) shows the named sample. There is no framework. Hosting is **Netlify only**, from this GitHub repo (no CLI deploy).
 
-**Ask the desk** (bottom-right on `index.html` and `missing-websites.html`) talks to `/.netlify/functions/chat`. It knows the sample, Maps extras, and the maintenance agent. If a 07:00 / 13:00 / 22:00 SAST slot was missed, that function runs a catch-up source ping. The same slots are a Netlify scheduled function (`netlify/functions/maintenance.mjs`). The Mac LaunchAgent still runs `scripts/maintenance_agent.py`; `python3 scripts/maintenance_agent.py --watchdog` reloads it.
+**Ask the desk** (bottom-right on `index.html` and `missing-websites.html`) talks to `/.netlify/functions/chat`. It keeps a per-browser memory (Netlify Blobs plus localStorage), greets in a conversational tone, and can look up tracker files plus the public web when a question needs it. It still knows the sample, Maps extras, business/market notes, and the maintenance agent. If a 07:00 / 13:00 / 22:00 SAST slot was missed, that function runs a catch-up source ping. The same slots are a Netlify scheduled function (`netlify/functions/maintenance.mjs`). The Mac LaunchAgent still runs `scripts/maintenance_agent.py`; `python3 scripts/maintenance_agent.py --watchdog` reloads it.
 
 ## What is in the folders
 

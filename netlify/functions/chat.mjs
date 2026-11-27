@@ -1,6 +1,9 @@
 import { loadContext, missedSchedule, liteSourceCheck, SLOTS_SAST } from "./_lib/context.mjs";
 import { businessReply, marketsReply } from "./_lib/business-markets.mjs";
 import { handler as maintenanceHandler } from "./maintenance.mjs";
+import { loadMemory, saveMemory, rememberFromUser, memoryPreface } from "./_lib/memory.mjs";
+import { research, needsWeb } from "./_lib/research.mjs";
+import { wrapTone, guessTopic, isGreeting } from "./_lib/tone.mjs";
 
 function firmLines(firms, limit = 12) {
   return firms.slice(0, limit).map((f) => {
@@ -9,14 +12,14 @@ function firmLines(firms, limit = 12) {
   }).join("\n");
 }
 
-function answer(q, ctx, watchdog) {
+function knowledgeAnswer(q, ctx, watchdog) {
   const text = (q || "").trim();
   const lower = text.toLowerCase();
   const last = ctx.log.last_run;
   const counts = ctx.counts;
 
   if (!text) {
-    return "Ask me about listings, the map, the agent, how to run a business, or how stock markets work.";
+    return "What do you want to look at — listings, the agent, running a business, or markets?";
   }
 
   const market = marketsReply(lower);
@@ -71,14 +74,23 @@ function answer(q, ctx, watchdog) {
   }
 
   const named = ctx.firms.find((f) => {
-    const n = `${f.name} ${f.trading_as}`.toLowerCase();
-    return n && lower.includes((f.trading_as || "").toLowerCase()) && (f.trading_as || "").length > 3;
+    const label = (f.trading_as || "").toLowerCase();
+    return label.length > 3 && lower.includes(label);
   });
   if (named) {
     return `${named.trading_as || named.name} is ${named.outcome} in ${named.province}. ${named.about || named.description || named.sector}. Phone: ${named.phone || "not listed"}. Website in data: ${named.website || "none"}.`;
   }
 
-  return `I watch this sample: ${counts.firms} firms on index.html, ${counts.maps} Maps extras, 300 km GPS filter on missing-websites.html, and the maintenance agent (${watchdog.watchdog}). Last Python run: ${last ? last.ran_at : "none"}. Ask about a firm, the agent, running a business, or investing.`;
+  return "";
+}
+
+function composeResearch(found) {
+  const bits = [];
+  if (found.files && found.files.length) bits.push("From the tracker files: " + found.files.join("; ") + ".");
+  if (found.web) bits.push("From a public lookup: " + found.web);
+  if (!bits.length) return "";
+  bits.push(found.note);
+  return bits.join(" ");
 }
 
 export async function handler(event) {
@@ -86,9 +98,13 @@ export async function handler(event) {
     return { statusCode: 204, headers: { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Content-Type" } };
   }
   let message = "";
+  let deskId = "anon";
+  let clientMem = null;
   try {
     const payload = event.body ? JSON.parse(event.body) : {};
     message = payload.message || payload.q || "";
+    deskId = payload.deskId || payload.id || "anon";
+    clientMem = payload.memory || null;
   } catch {
     message = "";
   }
@@ -113,10 +129,56 @@ export async function handler(event) {
       }
     }
   }
-  const reply = answer(message, ctx, watchdog);
+
+  let mem = await loadMemory(deskId);
+  if (clientMem && Array.isArray(clientMem.learned) && clientMem.learned.length > (mem.learned || []).length) {
+    mem.learned = clientMem.learned.slice(-40);
+    if (clientMem.userName) mem.userName = clientMem.userName;
+    if (clientMem.place) mem.place = clientMem.place;
+  }
+  rememberFromUser(mem, message);
+
+  let body = knowledgeAnswer(message, ctx, watchdog);
+  const shouldLook = !body || needsWeb(message) || /look up|search|find out|research/.test(message.toLowerCase());
+  let found = null;
+  if (shouldLook && !isGreeting(message)) {
+    try {
+      found = await research(message);
+      const extra = composeResearch(found);
+      if (extra) {
+        body = body ? body + " " + extra : extra;
+        mem.researched.push({ at: new Date().toISOString(), q: message.slice(0, 160), source: found.source });
+        mem.learned.push({ at: new Date().toISOString(), fact: "Looked up: " + message.slice(0, 80) });
+      }
+    } catch {
+      found = null;
+    }
+  }
+  if (!body) {
+    const preface = memoryPreface(mem);
+    body = (preface ? preface + " " : "") +
+      `I have the sample (${ctx.counts.firms} firms), Maps extras, the 300 km filter, and the agent. Ask a firmer question or tell me to look it up.`;
+  }
+
+  const reply = wrapTone(message, body, mem);
+  mem.lastTopic = guessTopic(message.toLowerCase());
+  mem.turns.push({ at: new Date().toISOString(), user: message.slice(0, 500), desk: reply.slice(0, 800) });
+  await saveMemory(mem);
+
   return {
     statusCode: 200,
     headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
-    body: JSON.stringify({ reply, watchdog: { missed: watchdog.missed, reason: watchdog.reason, action: watchdog.watchdog } })
+    body: JSON.stringify({
+      reply,
+      researched: Boolean(found && (found.web || (found.files && found.files.length))),
+      watchdog: { missed: watchdog.missed, reason: watchdog.reason, action: watchdog.watchdog },
+      memory: {
+        userName: mem.userName,
+        place: mem.place,
+        lastTopic: mem.lastTopic,
+        learned: mem.learned,
+        turns: mem.turns.length
+      }
+    })
   };
 }
